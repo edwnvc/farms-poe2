@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Farms de PoE 2</title>
-<meta name="description" content="Guia de farms de Path of Exile 2 em português, com menu lateral: Ritual, Expedition com Remnant extra, Rush de Atziri, Abyss e mapas Tier 15. Cada farm explica como funciona, o que comprar do barato ao caro e traz botões que abrem a busca pronta no trade oficial. Visual escuro de pedra, com uma tábua entalhada para cada farm.">
+<meta name="description" content="Guia de farms de Path of Exile 2 em português, com menu lateral: Ritual, Expedition com Remnant extra, Rush de Atziri, Abyss e mapas Tier 15. Cada farm explica como funciona, o que comprar do barato ao caro e traz botões que abrem a busca pronta no trade oficial. Visual escuro de pedra, com ícones reais do jogo e o painel do melhor Atlas Master de cada farm.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Grenze:wght@600;700&display=swap">
 <style>
@@ -23,16 +23,16 @@ nav{display:grid;gap:4px}
 nav a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.25}
 nav a:hover{background:#26211e}
 nav a[aria-current]{background:var(--c)}
-nav svg{width:34px;height:34px;display:block}
+nav img{width:36px;height:36px;object-fit:contain;display:block}
 nav b{display:block;font-weight:600}
 nav small{font-size:14px;color:var(--dim)}
 nav a[aria-current] small{color:#fff}
 
-header{background:var(--farm);display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,38%);align-items:end;overflow:hidden;padding-left:clamp(18px,4vw,52px)}
+header{background:var(--farm);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);align-items:center;overflow:hidden;padding-left:clamp(18px,4vw,52px)}
 header>div{padding:clamp(28px,4vw,52px) 0;align-self:center}
 h1{font-size:clamp(36px,5.2vw,52px)}
 header p{margin-top:14px;max-width:52ch;font-size:18px}
-header svg{display:block;width:100%;max-height:340px;align-self:end}
+header>img{width:min(168px,82%);justify-self:center;filter:drop-shadow(0 0 26px var(--glow)) drop-shadow(0 10px 10px #0008)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#25201d}
 .facts div{padding:18px clamp(14px,2.4vw,28px);border-left:1px solid var(--line)}
 .facts div:first-child{border:0;padding-left:clamp(18px,4vw,52px)}
@@ -45,13 +45,38 @@ section>h2{margin-bottom:18px}
 h3{font-size:22px;color:var(--tint)}
 .tier{padding:18px 0 6px;border-top:1px solid var(--line)}
 .tier>p{color:var(--dim);margin-top:4px;max-width:66ch}
-.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:12px 0;padding:14px 16px;background:#292421;border-radius:10px;color:var(--ink);text-decoration:none}
+.item{display:grid;grid-template-columns:56px 58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:12px 0;padding:14px 16px;background:#292421;border-radius:10px;color:var(--ink);text-decoration:none}
 .item:hover{background:#342d29}
-.item .q{font:700 27px/1 Grenze,Georgia,serif}
+.item img{width:52px;height:52px;object-fit:contain}
+.item .q{font:700 24px/1 Grenze,Georgia,serif}
+.item .p{color:var(--tint)}
 .item b{font-weight:600;display:block;line-height:1.3}
 .item span{color:var(--dim);font-size:15px;line-height:1.4;display:block;margin-top:2px}
 .item em{font-style:normal;background:var(--bone);color:#1b1816;font-weight:600;border-radius:7px;min-height:44px;padding:0 16px;display:grid;place-items:center;white-space:nowrap}
 .item:hover em{background:#fff}
+.lead{max-width:68ch;margin-bottom:22px}
+.mestre{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(22px,3.4vw,44px);align-items:start}
+.painel{background:#12100e;border:2px solid #6b5a41;border-radius:6px;box-shadow:inset 0 0 0 3px #12100e,inset 0 0 0 4px #463a2b,0 12px 30px #0007;padding:8px}
+.painel h3{color:#dccba6;text-align:center;font-size:27px;padding:10px 0 2px}
+.painel .pts{text-align:center;color:#b9aa8d;font-size:16px;padding-bottom:10px;border-bottom:1px solid #463a2b}
+.painel .in{display:grid;grid-template-columns:36% minmax(0,1fr)}
+.painel .foto{background:center 20%/cover;border-right:1px solid #463a2b}
+.nos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;background:#1f1b18}
+.no{position:relative;aspect-ratio:1;border-radius:7px;overflow:hidden;isolation:isolate}
+.no img{width:100%;height:100%;display:block}
+.nos .no:not(.on) img{filter:brightness(.55) saturate(.6)}
+.no.on img{filter:grayscale(1) brightness(2.1) contrast(1.35) invert(1)}
+.no.on::before{content:"";position:absolute;inset:0;z-index:1;background:var(--luz);mix-blend-mode:multiply}
+.no.on::after{content:"";position:absolute;inset:0;z-index:2;border-radius:7px;box-shadow:inset 0 0 0 5px #2a2118,inset 0 0 0 6px #c79a4b}
+.por{list-style:none;padding:0}
+.por li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.por li:first-child{border:0;padding-top:0}
+.por .no{width:50px;height:50px}
+.por .no.on::after{box-shadow:inset 0 0 0 2px #2a2118,inset 0 0 0 3px #c79a4b}
+.por b{font-weight:600;display:block}
+.por small{display:block;font-size:15px;color:var(--dim);line-height:1.4;margin:1px 0 4px}
+.obs{margin-top:22px;max-width:72ch}
+.obs+.obs{margin-top:10px;color:var(--dim)}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 ol{list-style:none;padding:0;counter-reset:n}
 ol li{counter-increment:n;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 10px;padding-bottom:18px}
@@ -63,7 +88,7 @@ ol li::before{content:counter(n);font:700 32px/1 Grenze,Georgia,serif;color:var(
 footer{padding:clamp(28px,4vw,48px) clamp(18px,4vw,52px) 44px;color:var(--dim);font-size:15px;max-width:1120px}
 footer p+p{margin-top:8px}
 
-@media(max-width:900px){.app{grid-template-columns:196px minmax(0,1fr)}aside{padding-inline:8px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}nav a{padding:8px;gap:9px}header{grid-template-columns:minmax(0,1fr) 34%}}
+@media(max-width:900px){.app{grid-template-columns:196px minmax(0,1fr)}aside{padding-inline:8px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}nav a{padding:8px;gap:9px}header{grid-template-columns:minmax(0,1fr) 30%}.mestre{grid-template-columns:minmax(0,1fr)}.painel{max-width:480px}}
 @media(max-width:640px){
 .app{display:block}
 aside{position:static;height:auto;padding:16px 14px}
@@ -71,10 +96,12 @@ aside h2{padding:0 4px 10px}
 nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 nav a{background:#211d1a;min-height:52px}
 nav small{display:none}
-header{grid-template-columns:minmax(0,1fr) 30%}
+header{grid-template-columns:minmax(0,1fr) 28%}
 .facts{grid-template-columns:minmax(0,1fr)}
 .facts div,.facts div:first-child{border:0;border-top:1px solid var(--line);padding:12px 18px}
-.item{grid-template-columns:38px minmax(0,1fr)}
+.item{grid-template-columns:52px minmax(0,1fr)}
+.item .q{grid-column:1/-1;font-size:21px;color:var(--tint)}
+.nos{gap:9px;padding:11px}
 .item em{grid-column:1/-1;margin-top:8px}
 }
 </style>
@@ -86,134 +113,132 @@ header{grid-template-columns:minmax(0,1fr) 30%}
 </div>
 <script>
 {
-// Símbolo entalhado de cada farm, desenhado numa caixa de 100x100
-const SIGIL={
-ritual:'<circle cx="50" cy="50" r="37"/><path d="M50 13 82 69H18ZM50 87 18 31H82Z"/><circle cx="50" cy="50" r="7"/>',
-expedition:'<path d="M50 8 66 28 60 90H40L34 28Z"/><path d="M50 26V74M50 38 58 30M50 52 42 44M50 66 58 58"/><path d="M14 90 24 58 32 90M68 90 78 50 88 90"/>',
-atziri:'<path d="M10 86H90M18 86V70H82V86M28 70V54H72V70M38 54V38H62V54"/><path d="M45 86V74H55V86"/><circle cx="50" cy="20" r="9"/><path d="M50 4V8M34 20H38M62 20H66M39 9 42 12M61 9 58 12"/>',
-abyss:'<path d="M8 50C26 22 74 22 92 50 74 78 26 78 8 50Z"/><path d="M50 30 58 46 50 70 42 50Z"/><path d="M24 24 18 10M50 20V6M76 24 82 10M24 76 18 90M50 80V94M76 76 82 90"/>',
-mapas:'<path d="M12 22 38 12 62 22 88 12V78L62 88 38 78 12 88Z"/><path d="M38 12V78M62 22V88"/><path d="M20 66 32 50 48 58 58 38M70 34 80 44M80 34 70 44"/>'
+// Nós na ordem em que aparecem no painel do jogo. O número é o do arquivo do ícone.
+const MESTRES={
+jado:{painel:"Jado's Spycraft",nome:'Jado',luz:'#ffa53a',ordem:[3,2,1,5,6,4,7,9,8,12,10,11],abre:'O Jado é liberado completando um mapa de anomalia perto do começo do Atlas.',nos:{1:'Trove Seekers',2:'In The Wrong Hands',4:'Unforeseen Threats',5:'Mysterious Gifts',6:'Secrets of the Azmeri',8:'Stolen Relics',12:'Ancient Activations',
+3:['Unexpected Missions','Waystone corrompido vem com 1 mod aleatório a mais e, em mapa básico, abre uma área aleatória.'],7:['Partial Translations','Os mods dos tablets ganham de 0 a 40% de efeito, sorteado.'],9:['Long Days','20% mais chance de conteúdo extra aleatório no mapa.'],10:['Keen Appraisal','50% mais chance de itens excepcionais.'],11:['Untold Histories','35% mais chance de achar Lineage Supports. Pinnacle Bosses levam 35% menos dano e têm 50% mais chance de dropar um.']}},
+doryani:{painel:"Doryani's Science",nome:'Doryani',luz:'#ff3a2c',ordem:[3,1,2,5,4,6,8,9,7,12,10,11],abre:'O Doryani é liberado limpando um nexo de corrupção no Atlas.',nos:{2:'Archaic Corruption',6:'Careful Procurement',8:'Mechanical Guardians',9:'Hidden Patterns',10:'Dam the River',11:'Remnants of Greatness',12:'Head of the Snake',
+1:['Stitch the Flesh','Os mapas têm um revive a mais, até o limite de 6.'],3:['Evolutionary Pressure','Para cada mod do mapa: 1% de raridade, 2% de efetividade e 3% na chance de mods dos monstros raros.'],4:['Improved Calibration','Os waystones têm 25% mais efeito de prefixos ou de sufixos.'],5:['Disengaged Safeties','As áreas dos mapas ficam irradiadas.'],7:['Volatile Connection','15% de chance de a área ser Cleansed ou Corrupted.']}}
 };
-const icon=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${SIGIL[k]}</svg>`;
-
-// Tábua de pedra em pé, com o símbolo aceso no meio. A luz vem da esquerda.
-const slab=(k,glow)=>`<svg viewBox="0 0 360 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<ellipse cx="190" cy="334" rx="170" ry="26" fill="#000" opacity=".35"/>
-<path d="M0 340 34 296 88 308 120 286 250 288 292 304 330 290 360 312V340Z" fill="#1b1816"/>
-<path d="M88 318 74 62 104 26 246 16 284 48 292 318Z" fill="#4b433c"/>
-<path d="M88 318 74 62 104 26 116 40 104 70 112 318Z" fill="#8a7d6f"/>
-<path d="M246 16 284 48 292 318H262L258 66 236 36Z" fill="#2c2622"/>
-<path d="M104 26 246 16 236 36 116 40Z" fill="#a39584"/>
-<path d="M126 60 240 54 246 262 130 266Z" fill="#332c27"/>
-<path d="M126 60 240 54 238 62 134 68 138 258 130 266Z" fill="#1d1916"/>
-<g transform="translate(137 110)" fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="${glow}" stroke-width="12" opacity=".28">${SIGIL[k]}</g><g stroke="${glow}" stroke-width="4.5">${SIGIL[k]}</g></g>
-<path d="M88 200 108 214 102 240 128 252M284 108 262 122 268 146M176 288 190 276 214 290" fill="none" stroke="#1d1916" stroke-width="4"/>
-<path d="M150 80H226M152 246H224" stroke="#5d534a" stroke-width="4" stroke-dasharray="10 7"/>
-<path d="M40 340 52 306 82 300 98 340Z" fill="#5c5249"/><path d="M40 340 52 306 62 304 58 340Z" fill="#8a7d6f"/>
-<path d="M272 340 284 312 322 306 338 340Z" fill="#3a332e"/><path d="M272 340 284 312 294 310 290 340Z" fill="#6e6256"/>
-</svg>`;
-
-const yt=(n,id)=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${n}</a>`;
-const site=(n,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`;
+const nome=n=>[].concat(n)[0];
 
 const FARMS=[
-{id:'ritual',nome:'Ritual',sub:'Omens e uniques',cor:'#8e1f2b',tint:'#f3aaa6',glow:'#ff9d92',
- desc:'Você mata os monstros dentro dos círculos, ganha tributo e gasta em recompensas. Quanto mais tributo e rerolls, mais chances de ver um omen caro, uma Mageblood ou um Headhunter.',
- fatos:[['3 tablets','por mapa; 4 em cidade, com o ponto do Atlas'],['35 a 40 div/h','citado por MisoxShiru e Farm of Exile'],['T15 com 6 mods','e pack size 20%+']],
+{id:'ritual',nome:'Ritual',sub:'Omens e uniques',ic:'ritual',cor:'#8e1f2b',tint:'#f3aaa6',glow:'#ff9d92',
+ desc:'Você limpa os altares do mapa, junta tributo e gasta numa lojinha que troca de itens a cada reroll. O dinheiro vem dos omens caros e, com muita sorte, de uma Mageblood ou um Headhunter.',
+ fatos:[['3 tablets','por mapa. Cabe um 4º em mapa de cidade, com a opção certa no Atlas'],['35 a 40 div/h','é o lucro relatado por quem farma na versão cara'],['T15 com 6 mods','e pack size de 20% para cima']],
  compra:[
- {t:'Obrigatório',d:'Entra em todas as versões.',i:[['1x','Freedom of Faith','Unique que dobra os rerolls. Confira se vem com os 5 usos.','3 a 7 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MOwqAMBBErxKm9gQ5gAcQO7FYdcVAPpJsCgm5u0khWM6bmVeQhCQn6IJwiwkeGon3HGmzjDrAk-PGxsh8BKfCqUYycmGAPHdvJiOZrJr7QRruwuZbyjcgfzR8Gisce7HW9RdLrS8NjuPphQAAAA']]},
- {t:'Budget',d:'Freedom of Faith mais um de cada.',i:[
-  ['1x','Omen 50%+','Mais chance de aparecer omen.','8 a 10 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23NTQrCMBCG4avIrIMkjS21x5DupEhsIwykbWgmooTc3ak_0IXbd-bhSxDIUAzQJJg94TxBA8H2cTFXZyELoKe33E5I0bhdu2YC8Waszun3YKaB8w0d2eVzwIGzfXiHPdJ-BZdDoY51qVUt-fduXLTr8Ii8WsqcxRfhuEVaVZWUhf6DFKMud5vdlPMLY20L4NQAAAA'],
-  ['1x','Tributo, reroll ou defer','Dois destes: mais tributo, reroll barato, defer barato.','2 a 15 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WO7wqCMBRHXyXuZ4s5dU4fI_oWEksXDOYf9C4Mue_eLApD-3r2O_dsggEVugHyCdoOTdtADoMuXa-uVgMFgI9Oe3Y06JTdnWaMELw0b52nz0A1lcc3Y1H37wdTeWzqzprS4GEWLlEoBGM8ksxv78o6PYdr46shIyoo-N4rW9fgasVpo6HHZSNMspQLIdJ1QtIc2HA4l5wlPI3Fj6RGyPec_bPCKE5klGSZ3LYKKha_nYiey8Ry_m4BAAA']]},
- {t:'Setup do Fubgun',d:'Freedom of Faith mais um de cada. Ele chama de investimento médio.',i:[
-  ['1x','+3 rerolls','Basta esse mod.','9 a 10 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WNywrCMBBFf0VmXSQPabWfIe6kSGwjDKRtaCaihPl3Ex9QcHvuPZwEgQzFAG2C2RPOE7QQbB8Xc3UWuAJ6epvZESkatzkVTFC9tWyd0-9gpiHjGzqyy2fAIWP78A57pG0RLlKJRjeHncrXu3HRlu6IOaqZq6-C41rRsq6FUHov_hwpmDvuVtXE_AIhaYVA0gAAAA'],
-  ['1x','Omen 50%+ e reroll 26%+ mais barato','','uns 30 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22O0QqCQBBFfyXm2WJ31M38jOgtJDbdYGBN0dkwlv331iIy8PXMPZzxMLJmN0LpoeuZujuUMJraDfpqDYQE-NmbyI7ETtvNacYMyVuL1tl_B_reRHwjy2b4HKiJ2Ey9pZp4NwuXDOWhyFNZiLh9aOvMHG4pVnMRQrIqIRYoctxn6k_SE5RbVD-L2qWVSqWEwHQlJWOqCtXiWx_CC9g7GHwKAQAA']]},
- {t:'Caro',d:'Freedom of Faith mais dois destes. Foco em Mageblood e Headhunter.',i:[
-  ['2x','+3 rerolls e reroll mais barato','','uns 18 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23O3QqCQBAF4FeJubZYZ03Nx5DuQmLTDQbWH3Q2jGXfvbWIjLo9cz7OOJhYsZ2gcNAPTH0HBUy6tqO6GA0-Ar4POmQlsVVmc1xihujJgjq5d0F1TYivZFiPrwM1IdbzYKgm3i3gHKPIZHZIMFRvyli97LYURqX30V-CmKPYY5akX0bNUGxRfBS1ayXjNBUCZS5-luKAKl-tfnXePwDUFKEwCAEAAA']]},
- {t:'Alternativas',i:[
-  ['1x','+3 rerolls e omen 35%+','Para buscar omens na versão cara.','até 17 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23O2QrCMBAF0F-ReS6SpaufIb5JkdhGGEgX2okoYf7dVBEL9vXOPdwJMJMhP8MhwDASDj0cYLaNn8zVWeAE6DnamB2RvHG70xITJG8W1Tl8C6ZvY3xDR3b6HLCNsX2MDhuk_QIuUolCF1WqYvVunLfLbodxVDMnmyRVsiozLUvxb7Ifwm6NtMxzIZTeQFIw11yvXg3ML-c2k-kHAQAA'],
-  ['1x','Omen 50%+ e mais tributo','Melhora o budget.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22OywrCMBBFf0VmXSRpbfr4DHEnRWIbYSB90E5ECfl3J4pYsNsz93DGw0Ka3AK1h3EiHAeoYTGtm_XVGggJ0HMyzI5ITtvdKWKC5K2xdfbfgR46xje0ZObPATvG5jFZbJH2UbgcUlmVeSZLwdu7ts7EcI9czUUIyaYk86pIlVLFnyPLn4P92smkUkKk2UZIcqgJzepXH8ILa7k9NQgBAAA'],
-  ['1x','+1 ou +2 rerolls','Use Divine Orb até virar +3. Depende de sorte.','uns 7 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WNywqDMBBFf6XMOpQkFm39jOKuSEk1hYFExUyKJcy_N_YBQrfn3sNJEMhQDFAnGCfCcYAagu3ibG7OAgug52QzOyNF43bNignEW8vWJf0OZugzvqMjO38G7DO2y-SwQ9qvwlVpWRXV6aDz9WFctGvXY44qAd4sUGtm8VXRb9VClaWUujjKf1cyt9xu6on5BfuSfOLaAAAA']]},
- {t:'Mapa',i:[['10x','T15, 6 mods, pack size 20%+','Pack size é o que importa aqui.','2 a 3 exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OwQrCMBBEf6XsSaGICnrodwgepIRts4Fgm4RsItaQfze1iMW9LPtmZ5gEHDBEhiaBdUFbAw0w9dFjNxDkGsLkqLArThysoWpz0eSrw2kL9cdbrLf0_UIjC1Z6COQXQcuCHVOUdrcsYeLYkRdWCVRKP8VoJRfXA4dIc49RlxLnnNvcrrIKRydW55_isL-zfv0Sjvs8zxvLtrdX4gAAAA']]}],
- passos:['Corra direto para o boss do mapa e mate ele antes de tocar nos altares.','Faça primeiro o ritual do boss. Ele revive dentro do círculo e dá muito tributo.','Se algum altar tiver um Summoning Circle, faça esse em segundo.','Gaste o tributo em rerolls. Só guarde (defer) o que valer meio divine ou mais.','Para render mais, use um Head of the King: ele liga 6 mapas em corrente e os bônus de tributo e reroll passam de um para o outro.'],
- dicas:['Guarde os tablets caros de reroll para os 2 últimos mapas da corrente, como faz o DEADRABB1T. Eles duram mais.','O Head of the King não é obrigatório, mas o Fubgun diz que quase sempre se paga.','Se a build aguenta, escolha monstros de ritual mais fortes no Atlas: dão muito mais tributo.'],
- fontes:[yt('Fubgun','YeWhDxU3HnU'),yt('POEGuy','5fNB_WvGHK0'),yt('DEADRABB1T','fhqi5BogdzQ'),yt('FGKorbyn21','F_ETkg22j1g'),yt('ronarray','mj7NNNy13Y8'),yt('Ky','Q_rsExklRmI'),site('ConquestCapped','https://conquestcapped.com/guides/path-of-exile-2/ritual-farming/'),site('Farm of Exile','https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains')]},
+ {t:'O tablet que vai em todas as versões',d:'Compre este primeiro. Ele dobra a quantidade de rerolls, e o farm inteiro gira em torno de rerolar a loja até aparecer coisa boa.',i:[['1x','Freedom of Faith','É um unique. Antes de pagar, confira se ainda tem os 5 usos.','3 a 7 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MOwqAMBBErxKm9gQ5gAcQO7FYdcVAPpJsCgm5u0khWM6bmVeQhCQn6IJwiwkeGon3HGmzjDrAk-PGxsh8BKfCqUYycmGAPHdvJiOZrJr7QRruwuZbyjcgfzR8Gisce7HW9RdLrS8NjuPphQAAAA','freedom']]},
+ {t:'Versão budget',d:'Freedom of Faith mais um de cada tablet abaixo. Já dá para farmar bem assim e sentir se você gosta do ritmo antes de gastar divine.',i:[
+  ['1x','Chance de omen 50%+','Faz aparecer mais omen na loja, que é o que paga a conta nesta versão.','8 a 10 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23NTQrCMBCG4avIrIMkjS21x5DupEhsIwykbWgmooTc3ak_0IXbd-bhSxDIUAzQJJg94TxBA8H2cTFXZyELoKe33E5I0bhdu2YC8Waszun3YKaB8w0d2eVzwIGzfXiHPdJ-BZdDoY51qVUt-fduXLTr8Ii8WsqcxRfhuEVaVZWUhf6DFKMud5vdlPMLY20L4NQAAAA','ritual'],
+  ['1x','Tributo, reroll barato ou defer barato','A busca traz tablets com dois desses três. Qualquer dupla serve.','2 a 15 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WO7wqCMBRHXyXuZ4s5dU4fI_oWEksXDOYf9C4Mue_eLApD-3r2O_dsggEVugHyCdoOTdtADoMuXa-uVgMFgI9Oe3Y06JTdnWaMELw0b52nz0A1lcc3Y1H37wdTeWzqzprS4GEWLlEoBGM8ksxv78o6PYdr46shIyoo-N4rW9fgasVpo6HHZSNMspQLIdJ1QtIc2HA4l5wlPI3Fj6RGyPec_bPCKE5klGSZ3LYKKha_nYiey8Ry_m4BAAA','ritual']]},
+ {t:'Versão intermediária',d:'Freedom of Faith mais um de cada. O +3 rerolls é o salto grande de preço e também de resultado.',i:[
+  ['1x','+3 rerolls','Só esse mod já resolve. O segundo mod pode ser qualquer coisa.','9 a 10 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WNywrCMBBFf0VmXSQPabWfIe6kSGwjDKRtaCaihPl3Ex9QcHvuPZwEgQzFAG2C2RPOE7QQbB8Xc3UWuAJ6epvZESkatzkVTFC9tWyd0-9gpiHjGzqyy2fAIWP78A57pG0RLlKJRjeHncrXu3HRlu6IOaqZq6-C41rRsq6FUHov_hwpmDvuVtXE_AIhaYVA0gAAAA','ritual'],
+  ['1x','Omen 50%+ com reroll 26%+ mais barato','O reroll mais barato rende ainda mais quando você tem três rerolls extras.','uns 30 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22O0QqCQBBFfyXm2WJ31M38jOgtJDbdYGBN0dkwlv331iIy8PXMPZzxMLJmN0LpoeuZujuUMJraDfpqDYQE-NmbyI7ETtvNacYMyVuL1tl_B_reRHwjy2b4HKiJ2Ey9pZp4NwuXDOWhyFNZiLh9aOvMHG4pVnMRQrIqIRYoctxn6k_SE5RbVD-L2qWVSqWEwHQlJWOqCtXiWx_CC9g7GHwKAQAA','ritual']]},
+ {t:'Versão cara',d:'Freedom of Faith mais dois deste. É a versão para caçar Mageblood e Headhunter, porque você vê muito mais itens por mapa.',i:[
+  ['2x','+3 rerolls com reroll mais barato','','uns 18 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23O3QqCQBAF4FeJubZYZ03Nx5DuQmLTDQbWH3Q2jGXfvbWIjLo9cz7OOJhYsZ2gcNAPTH0HBUy6tqO6GA0-Ar4POmQlsVVmc1xihujJgjq5d0F1TYivZFiPrwM1IdbzYKgm3i3gHKPIZHZIMFRvyli97LYURqX30V-CmKPYY5akX0bNUGxRfBS1ayXjNBUCZS5-luKAKl-tfnXePwDUFKEwCAEAAA','ritual']]},
+ {t:'Outras opções',d:'Para quem quer ajustar as versões acima.',i:[
+  ['1x','+3 rerolls com omen 35%+','Troque por um dos tablets da versão cara se você prefere viver de omens.','até 17 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA23O2QrCMBAF0F-ReS6SpaufIb5JkdhGGEgX2okoYf7dVBEL9vXOPdwJMJMhP8MhwDASDj0cYLaNn8zVWeAE6DnamB2RvHG70xITJG8W1Tl8C6ZvY3xDR3b6HLCNsX2MDhuk_QIuUolCF1WqYvVunLfLbodxVDMnmyRVsiozLUvxb7Ifwm6NtMxzIZTeQFIw11yvXg3ML-c2k-kHAQAA','ritual'],
+  ['1x','Omen 50%+ com mais tributo','Um degrau acima do budget, sem chegar no preço do +3.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22OywrCMBBFf0VmXSRpbfr4DHEnRWIbYSB90E5ECfl3J4pYsNsz93DGw0Ka3AK1h3EiHAeoYTGtm_XVGggJ0HMyzI5ITtvdKWKC5K2xdfbfgR46xje0ZObPATvG5jFZbJH2UbgcUlmVeSZLwdu7ts7EcI9czUUIyaYk86pIlVLFnyPLn4P92smkUkKk2UZIcqgJzepXH8ILa7k9NQgBAAA','ritual'],
+  ['1x','+1 ou +2 rerolls','Compre e use Divine Orb até virar +3. Pode sair mais barato que comprar pronto ou pode comer seu lucro, é sorte.','uns 7 divines','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WNywqDMBBFf6XMOpQkFm39jOKuSEk1hYFExUyKJcy_N_YBQrfn3sNJEMhQDFAnGCfCcYAagu3ibG7OAgug52QzOyNF43bNignEW8vWJf0OZugzvqMjO38G7DO2y-SwQ9qvwlVpWRXV6aDz9WFctGvXY44qAd4sUGtm8VXRb9VClaWUujjKf1cyt9xu6on5BfuSfOLaAAAA','ritual']]},
+ {t:'Mapas para este farm',i:[['10x','T15 com 6 mods e pack size 20%+','Mais monstro no mapa é mais monstro no círculo, e mais tributo no fim.','2 a 3 exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OwQrCMBBEf6XsSaGICnrodwgepIRts4Fgm4RsItaQfze1iMW9LPtmZ5gEHDBEhiaBdUFbAw0w9dFjNxDkGsLkqLArThysoWpz0eSrw2kL9cdbrLf0_UIjC1Z6COQXQcuCHVOUdrcsYeLYkRdWCVRKP8VoJRfXA4dIc49RlxLnnNvcrrIKRydW55_isL-zfv0Sjvs8zxvLtrdX4gAAAA','mapa']]}],
+ mestre:{q:'jado',on:[3,7,9,10],intro:'O Jado é o mestre do Ritual por causa de um ponto só, o Partial Translations. Todo o farm depende dos mods dos tablets, e ele aumenta esses mods.',
+  por:{7:'O ponto que importa aqui. Se o sorteio cair alto, sobem juntos o tributo, a chance de omen e o desconto de reroll.',3:'Bom se você usa mapa corrompido. O mod a mais vem de graça e o mapa aleatório quebra a rotina.',9:'O conteúdo extra pode ser um Summoning Circle, que melhora muito o ritual do mapa.',10:'O quarto ponto é livre. Este ajuda no loot do chão. Dá para trocar pelo Unforeseen Threats, que revela mapas de anomalia.'},
+  alt:'Tem um momento em que vale trocar: a luta contra o King in the Mists. Tablets não funcionam lá, então o Jado não ajuda. Mude para o Doryani e entre com um mapa de chance de drop de waystone bem alta. Com uns 140%, a chance de cair um segundo Head of the King fica perto de 40%.'},
+ passos:['Entre no mapa e corra direto para o boss. Mate ele antes de encostar em qualquer altar.','Comece pelo ritual que fica na arena do boss. Ele revive dentro do círculo e dá um monte de tributo.','Se algum altar do mapa tiver um Summoning Circle, faça esse em segundo. Depois limpe os outros em qualquer ordem.','Abra a loja e vá gastando o tributo em rerolls. Só use o defer (guardar para depois) em item que valha meio divine ou mais, senão você trava tributo em bobagem.','Quando estiver confortável, use um Head of the King. Ele liga 6 mapas numa corrente, e os bônus de tributo e reroll vão passando de um para o outro.'],
+ dicas:['Na corrente de 6 mapas, guarde os tablets caros de reroll para os dois últimos. É onde o bônus está mais alto, e assim os usos deles duram mais.','Dá para farmar sem o Head of the King. Quem usa diz que ele quase sempre se paga.','Se a sua build aguenta, pegue no Atlas os monstros de ritual mais fortes. O tributo sobe bastante.']},
 
-{id:'expedition',nome:'Expedition',sub:'Remnant extra',cor:'#1d6379',tint:'#9fdcec',glow:'#8df0ff',
- desc:'Expedition em mapa normal, sem Grand Expedition. Todos os tablets têm chance de Remnant extra, e cada Remnant explodido deixa os próximos monstros mais fortes e com mais loot.',
- fatos:[['3 ou 4 tablets','4 só em cidade, com o ponto do Atlas'],['38 divines','de lucro em 10 mapas, no teste do Nway'],['Build forte','com 200% de Delirium']],
+{id:'expedition',nome:'Expedition',sub:'Remnant extra',ic:'expedition',cor:'#1d6379',tint:'#9fdcec',glow:'#8df0ff',
+ desc:'É a Expedition que aparece dentro do mapa normal, turbinada por tablets. Cada Verisium Remnant que você explode deixa os próximos monstros mais fortes e com mais loot, e os tablets colocam Remnants a mais no mapa.',
+ fatos:[['3 ou 4 tablets','o 4º só entra em mapa de cidade, com a opção certa no Atlas'],['38 divines','de lucro em 10 mapas, num teste filmado'],['Build forte','principalmente se for usar 200% de Delirium']],
  compra:[
- {t:'Budget',d:'O mod obrigatório: 30 a 40% de chance de um Verisium Remnant a mais.',i:[['3-4x','Só o Remnant extra','','cerca de 1 divine cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOzQrCMBCEX0X2XIpaq9i7b9CbSEibrSykSciPVEre3Y1V9rDwzczurBCijClAt4J1kayBDgKOyctBI-QK4tshs9viUFEx7PoiRai-UU7e179JGsV4Ih3RbwIpxi5gUrbeljBpHtALO4kUMAiPsyRD5snJl9QJS5WZuMdhn3P1O4GL0zRSrMtP0Zzb5nI9HdsW8oPnA8kCjBrGAAAA']]},
- {t:'Meio-termo',d:'O melhor custo-benefício para começar.',i:[['3-4x','Remnant extra + 1 mod bom','Monster Rarity, Expedition Monster Rarity, Effectiveness, Rare Monsters ou +1 mod no mapa.','1,5 a 3 divines cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WPzWrDMBCEX6Xs2QT9WI6ce9-gtxKEYm-KwJaEJZUE43fvqkkPpfVpYfebnZkVUra5JDitEGJ2wcMJEg5lsZcJYWsg3yPS7vUWcXQVeHmrpwzNt5SU7-sPZP1I66ubMi6PgxtpHROWMRwew_gyX3Ax4WpKwmQWnK3zzn-Q8tNOBWuU2VEOzrateb7AW5zc4PKhehrZKXnsW6EUbOfKPP2HUHz-L8FvectbQR-0FLBjIHqmWN8JKXcJ1inFmOD9HkEJJSdG77oorRUXrT5Siz_lN2r2BX2BtxGeAQAA']]},
- {t:'Caro',i:[
-  ['3-4x','Remnant extra + 2 mods bons','A lista acima, mais Item Rarity.','10 a 20 divines cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQzW7DIBCEX6XibEX8GBvnnjforYosYm8qJBuQgSiRxbt3adJDq3JCmp3Zb5adhKhjCuS4E-ejcZYcSYApbfqyAMkNiQ8PqJ3uHmZTDG_vZRRJ8x3F5Mf-Y9J2Rvlqlgjbc2BmlH2ANLvD8xltWi-wje46pgBh3GDVxhr7icmbXhKUKqvBHozm3LxWwN0vZjLxUJij6KToh5ZLSfK5eF78ySUb_2vwO96yluMGJTipAPhAJR06LkTVQTspKeVsqDmwoWDoUVWKVEoy3qq-ChG0Q4bqEXL--z084-1fjnImjsABAAA'],
-  ['3-4x','Remnant extra + as 2 raridades de monstro','A combinação preferida do Yayi.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOwQqDMBBEf6XsWUQTtdV7_6C3UkI0a1nQGExSLJJ_b6ztUfawMPNmd1awTjpvoVlhMo4mDQ1Y7Pws2wEhJODeBqN2XQwq2oDTbbMcJN9oTN7XPyS1inJPg8N5N0hF2Vj0akr3JbQfW5zF1Atv0YoZR0ma9DMmX3LwuFUZKfbIsxCS3wlczEAduXT7KXhV8nNdsLKEA6LICxahC2dHBKuzMqsrxjmER5wPAB47bQoBAAA']]},
- {t:'Mapa',i:[['10x','T15 com 8 mods, qualquer','O Yayi diz que não vale pagar caro no mapa.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02OywrCMBBFf6XMSqEILgTpdwgupITUTCCQF5mkWML8u6NFcHXh3DnD7UBV10YwdUi5uhRhAsJnK3rxCDxC3TIKu-uNaoo4HG4Oy3C-HGH8uqI--u9KRyPYOl-x7IUzgjNhM-m0h4otLFhUskpb614qJENirdo3_OwITkZcmWee_3515je963-erQAAAA']]}],
- passos:['Coloque os Expedition Tablets com Remnant extra no mapa. Com 4, o Yayi vê de 5 a 7 Remnants por mapa.','Se a build aguentar, use mapas com 200% de Delirium, que vêm de um Grand Mirror.','Monte a linha de explosivos para acertar o máximo de Remnants.','Deixe por último os Remnants com mais runas. Eles recebem tudo que você acumulou.','Remnant com poucos espaços e sem runa boa: troque as opções com Liquid Verisium.'],
- dicas:['As melhores runas para levar adiante são Opulent, Power, Death e Bond. Runa repetida não soma.','Para caber o 4º tablet na cidade, escolha a opção de tablet extra em History of the Precursors, no Atlas. Ela deixa cada tablet 25% mais fraco ali.','Morrendo muito? Tire o Delirium primeiro.','Não compre tablet com “Boss encased in ice” para este farm. É caro por causa de outro.'],
- fontes:[yt('Yayi','Xdh50GX39DU'),yt('Nway','TcyiwYAXg9E'),yt('Sheepishly (preços)','oeQmOsWNpFM'),yt('Palsteron','LWTuJyAirXg'),yt('Bjotao (runas)','-IcoMZ7ywtQ')]},
+ {t:'Versão budget',d:'O mod obrigatório é a chance de 30 a 40% de ter um Verisium Remnant a mais. Nesta versão você compra só ele e ignora o resto do tablet.',i:[['3 a 4x','Só o Remnant extra','Compre todos iguais, um para cada espaço do mapa.','cerca de 1 divine cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOzQrCMBCEX0X2XIpaq9i7b9CbSEibrSykSciPVEre3Y1V9rDwzczurBCijClAt4J1kayBDgKOyctBI-QK4tshs9viUFEx7PoiRai-UU7e179JGsV4Ih3RbwIpxi5gUrbeljBpHtALO4kUMAiPsyRD5snJl9QJS5WZuMdhn3P1O4GL0zRSrMtP0Zzb5nI9HdsW8oPnA8kCjBrGAAAA','expedition']]},
+ {t:'Versão intermediária',d:'O melhor custo-benefício para começar, se você já tem uns divines guardados.',i:[['3 a 4x','Remnant extra e mais 1 mod bom','O mod bom pode ser Monster Rarity, Expedition Monster Rarity, Effectiveness, Rare Monsters ou +1 mod no mapa.','1,5 a 3 divines cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WPzWrDMBCEX6Xs2QT9WI6ce9-gtxKEYm-KwJaEJZUE43fvqkkPpfVpYfebnZkVUra5JDitEGJ2wcMJEg5lsZcJYWsg3yPS7vUWcXQVeHmrpwzNt5SU7-sPZP1I66ubMi6PgxtpHROWMRwew_gyX3Ax4WpKwmQWnK3zzn-Q8tNOBWuU2VEOzrateb7AW5zc4PKhehrZKXnsW6EUbOfKPP2HUHz-L8FvectbQR-0FLBjIHqmWN8JKXcJ1inFmOD9HkEJJSdG77oorRUXrT5Siz_lN2r2BX2BtxGeAQAA','expedition']]},
+ {t:'Versão cara',d:'Aqui o preço sobe rápido. Só vale depois que a sua build já limpa o mapa sem morrer.',i:[
+  ['3 a 4x','Remnant extra e mais 2 mods bons','Mesma lista de cima, com Item Rarity incluída.','10 a 20 divines cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQzW7DIBCEX6XibEX8GBvnnjforYosYm8qJBuQgSiRxbt3adJDq3JCmp3Zb5adhKhjCuS4E-ejcZYcSYApbfqyAMkNiQ8PqJ3uHmZTDG_vZRRJ8x3F5Mf-Y9J2Rvlqlgjbc2BmlH2ANLvD8xltWi-wje46pgBh3GDVxhr7icmbXhKUKqvBHozm3LxWwN0vZjLxUJij6KToh5ZLSfK5eF78ySUb_2vwO96yluMGJTipAPhAJR06LkTVQTspKeVsqDmwoWDoUVWKVEoy3qq-ChG0Q4bqEXL--z084-1fjnImjsABAAA','expedition'],
+  ['3 a 4x','Remnant extra e as 2 raridades de monstro','Monster Rarity junto com Expedition Monster Rarity. É a combinação preferida para esse farm.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOwQqDMBBEf6XsWUQTtdV7_6C3UkI0a1nQGExSLJJ_b6ztUfawMPNmd1awTjpvoVlhMo4mDQ1Y7Pws2wEhJODeBqN2XQwq2oDTbbMcJN9oTN7XPyS1inJPg8N5N0hF2Vj0akr3JbQfW5zF1Atv0YoZR0ma9DMmX3LwuFUZKfbIsxCS3wlczEAduXT7KXhV8nNdsLKEA6LICxahC2dHBKuzMqsrxjmER5wPAB47bQoBAAA','expedition']]},
+ {t:'Mapas para este farm',i:[['10x','T15 com 8 mods, qualquer bônus','O dinheiro rende mais nos tablets do que no mapa. Pegue os de 8 mods mais baratos.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02OywrCMBBFf6XMSqEILgTpdwgupITUTCCQF5mkWML8u6NFcHXh3DnD7UBV10YwdUi5uhRhAsJnK3rxCDxC3TIKu-uNaoo4HG4Oy3C-HGH8uqI--u9KRyPYOl-x7IUzgjNhM-m0h4otLFhUskpb614qJENirdo3_OwITkZcmWee_3515je963-erQAAAA','mapa']]}],
+ mestre:{q:'doryani',on:[3,1,5,4],intro:'Com mapa de 8 mods, o Doryani fica muito forte, porque o melhor ponto dele cresce a cada mod do mapa.',
+  por:{3:'Num mapa de 8 mods isso soma 16% de efetividade, 8% de raridade e 24% na chance de mods dos monstros raros.',1:'Você ganha um portal a mais. O mapa de 8 mods só tem um, então é a diferença entre perder tudo na primeira morte ou poder voltar.',5:'Os monstros ficam 1 nível acima, o que também dá mais experiência. Economiza o espaço de um Irradiated Tablet.',4:'Fortalece o próprio mapa, sem você gastar nada a mais nele.'},
+  alt:'O Jado também funciona, com o Partial Translations aumentando os tablets. O problema é o sorteio de 0 a 40%: tem mapa ótimo e tem mapa em que o ponto não fez nada. Se você não gosta dessa variação, fique no Doryani.'},
+ passos:['Coloque no mapa os Expedition Tablets com Remnant extra. Usando quatro, costumam aparecer de 5 a 7 Remnants por mapa.','Se a sua build aguentar, faça isso em mapas com 200% de Delirium, que vêm de um Grand Mirror. É onde o farm rende mais e também onde mais se morre.','Na hora de montar a linha de explosivos, o objetivo é acertar o maior número de Remnants. Baú e monstro solto ficam em segundo plano.','Deixe para o fim da linha os Remnants com mais runas. Eles recebem tudo que você acumulou nos anteriores.','Achou um Remnant com poucos espaços e nenhuma runa boa? Gaste Liquid Verisium para trocar as opções dele.'],
+ dicas:['As melhores runas para ir levando adiante são Opulent, Power, Death e Bond. Pegar a mesma runa duas vezes não soma.','Para caber o 4º tablet na cidade, vá em History of the Precursors no Atlas e escolha a opção de tablet extra. Em troca, cada tablet fica 25% mais fraco ali.','Está morrendo muito? Tire o Delirium antes de mexer em qualquer outra coisa.','Cuidado com tablet que tem “Boss encased in ice”. Ele é caro por causa de outro farm e não ajuda neste.']},
 
-{id:'atziri',nome:'Atziri',sub:'Rush no Vaal Temple',cor:'#8a5a14',tint:'#f0cd8c',glow:'#ffd98a',
- desc:'Junte cristais nos Vaal Beacons, abra o templo e faça uma estrada reta até a Atziri. Sem montar templo perfeito.',
- fatos:[['3 tablets','iguais por mapa'],['6 cristais','por entrada, máximo de 60'],['1 Atziri','a cada 2 entradas, no melhor caso']],
+{id:'atziri',nome:'Atziri',sub:'Rush no Vaal Temple',ic:'temple',cor:'#8a5a14',tint:'#f0cd8c',glow:'#ffd98a',
+ desc:'A ideia é chegar na Atziri o mais rápido possível e matar ela, várias vezes. Você junta cristais nos Vaal Beacons, abre o templo e faz uma estrada reta até ela, sem perder tempo montando templo perfeito.',
+ fatos:[['3 tablets','por mapa, e podem ser os mais baratos'],['6 cristais','por entrada no templo. Dá para guardar até 60'],['1 Atziri','a cada 2 entradas, quando dá tudo certo']],
  compra:[
- {t:'Budget',d:'O que eu usaria. O DEADRABB1T e o Master T usam assim.',i:[['3x','Temple Tablet, qualquer mod','O mod quase não importa.','poucos exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NwQqDMBBEf0X2LJJivPgd3kRKqissRA1mI5Sw_95NpdDrm3kzGSI7ThH6DEdgOnboIeKcTvfyCFIDvwMqG3ALHquhYIb6q6k15l_B7YvilTzjeQe0KCbVaCZuivBsTdtZa2xntXs5n7Acb6SvDyMyyfQ3kUU-rUE0Xp8AAAA']]},
- {t:'Caro',d:'Só enche os cristais mais rápido.',i:[
-  ['3x','Cristal extra 9%+','Quase o máximo, que é 10%.','cerca de 1 divine cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2XN2QqDQAyF4VcpuZYy4ojLc3hXpEw1hcC4oFFahrx7M11A6O2ffJwAKzveVqgDTDPTNEINK3bb4m4eQRLg54zaGhxmj6cmZobkzVRdwu_Bjb3mO3nG5XOgXjMpo474HME1M1lurbG51d_d-Q3j8EC6mhqR5IvwcURpZU1R2LJM_1Al0kp7mA0iL8Qr6t3TAAAA'],
-  ['3x','Cristal extra, qualquer valor','De 5% para cima.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2XN3QqDMAyG4VsZOZZRsUXndXg2ZHSaQaBq0Tg2Su59cT8g7PRNHr4EC3teF6gTTJFpGqGGBbt19teAIBnwM6K2BocY8NBsmSF7M1Xn9HvwY6_5RoFx_hyo10zKqCM-buBSmMJZa6yz-nv3YcVteCBdzY1I9kX42KP8ZE1Z2qrK_5ATaaXdzSaRFy8W3A7TAAAA']]}],
- passos:['Junte 60 cristais. Nos mapas, mate só os monstros do Vaal Beacon e saia.','No templo, faça uma estrada reta pelo meio até o Architect e mate ele. Isso libera a Royal Access Chamber.','Na entrada seguinte, ligue a Royal Access Chamber e a Atziri à estrada e mate ela.','Mate o Architect de novo, se der, e repita.'],
- dicas:['Encha as pontas esquerda e direita com qualquer sala. Assim a Royal Access Chamber tende a aparecer perto da estrada.','Mapa caro é desperdício: use os mais baratos que você tiver.','O templo precisa estar em área nível 75 ou mais para liberar a Atziri, segundo a AOEAH.','Não pegue no Atlas o ponto que põe biomas nas recompensas do Architect. Não dá para desfazer.','O drop grande é a Atziri’s Communion, que valia uns 185 divines no vídeo.'],
- fontes:[yt('DEADRABB1T','Cy7vtOpdEg4'),yt('Master T','XrggPPkeynk'),site('AOEAH','https://www.aoeah.com/news/4987--poe-2-10-vaal-temple-cheat-sheet-best-layout--farm-guide')]},
+ {t:'Versão budget',d:'Comece por esta. Os tablets só servem para colocar os beacons no mapa, e o dinheiro de verdade está dentro do templo.',i:[['3x','Temple Tablet com qualquer mod','O mod quase não faz diferença, então ordene por preço e pegue os primeiros.','poucos exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NwQqDMBBEf0X2LJJivPgd3kRKqissRA1mI5Sw_95NpdDrm3kzGSI7ThH6DEdgOnboIeKcTvfyCFIDvwMqG3ALHquhYIb6q6k15l_B7YvilTzjeQe0KCbVaCZuivBsTdtZa2xntXs5n7Acb6SvDyMyyfQ3kUU-rUE0Xp8AAAA','temple']]},
+ {t:'Versão cara',d:'O resultado dentro do templo é o mesmo. O que muda é a velocidade: com chance de cristal extra nos três tablets, cada beacon pode dar 2 e às vezes 3 cristais, e costuma levar de 5 a 10 mapas para encher os 60.',i:[
+  ['3x','Cristal extra 9%+','Quase no máximo, que é 10%.','cerca de 1 divine cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2XN2QqDQAyF4VcpuZYy4ojLc3hXpEw1hcC4oFFahrx7M11A6O2ffJwAKzveVqgDTDPTNEINK3bb4m4eQRLg54zaGhxmj6cmZobkzVRdwu_Bjb3mO3nG5XOgXjMpo474HME1M1lurbG51d_d-Q3j8EC6mhqR5IvwcURpZU1R2LJM_1Al0kp7mA0iL8Qr6t3TAAAA','temple'],
+  ['3x','Cristal extra com qualquer valor','De 5% para cima. Bom quando os de 9% estão caros demais.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2XN3QqDMAyG4VsZOZZRsUXndXg2ZHSaQaBq0Tg2Su59cT8g7PRNHr4EC3teF6gTTJFpGqGGBbt19teAIBnwM6K2BocY8NBsmSF7M1Xn9HvwY6_5RoFx_hyo10zKqCM-buBSmMJZa6yz-nv3YcVteCBdzY1I9kX42KP8ZE1Z2qrK_5ATaaXdzSaRFy8W3A7TAAAA','temple']]}],
+ mestre:{q:'jado',on:[3,7,10,11],intro:'O Jado aqui serve para encher os cristais mais rápido. Se você está na versão budget, com tablets de qualquer mod, o mestre quase não pesa e dá para usar o que já tiver liberado.',
+  por:{7:'O motivo de usar o Jado. Com três tablets de cristal extra, ele aumenta justamente essa chance.',3:'Combina com mapa corrompido barato, que é o que se usa neste farm.',10:'Um extra para o loot que cai pelo caminho.',11:'Pinnacle Bosses levam 35% menos dano, mas têm mais chance de dropar Lineage Support.'},
+  alt:'Só vale trocar de mestre se você já está fazendo outro farm junto. O bônus nos cristais é modesto: um tablet de 10% vai no máximo a 14%.'},
+ passos:['Junte 60 cristais. Nos mapas, vá só até o Vaal Beacon, mate os monstros dele e saia. Não precisa limpar o resto.','No templo, faça uma estrada reta pelo meio até o Architect e mate ele. Isso libera a Royal Access Chamber.','Na entrada seguinte, ligue a Royal Access Chamber e a sala da Atziri à sua estrada. Vá até lá e mate ela.','Se der para alcançar o Architect de novo na mesma entrada, mate ele e já deixe a próxima Atziri encaminhada.','Repita até acabarem os cristais e volte para os mapas.'],
+ dicas:['Encha as pontas esquerda e direita do templo com qualquer sala. Assim a Royal Access Chamber tende a aparecer perto da estrada.','Faça os pontos de templo do Atlas ao mesmo tempo em que junta os primeiros 60 cristais. Se você já está com o máximo, todo cristal novo é perdido.','Mapa caro é desperdício neste farm. Use os mais baratos que tiver.','O templo precisa estar em área de nível 75 ou mais para a Atziri aparecer.','No Atlas, passe longe do ponto que põe biomas nas recompensas do Architect. Ele não pode ser desfeito.','O drop grande é a Atziri’s Communion, que valia uns 185 divines na época desta pesquisa.']},
 
-{id:'abyss',nome:'Abyss',sub:'Omen of Light',cor:'#2f6b36',tint:'#a8e0a0',glow:'#a6ff96',
- desc:'Feche as fendas do mapa. A última pode abrir as Abyssal Depths, onde caem os omens caros. O Omen of Light valia uns 19 divines no vídeo de 30/12.',
- fatos:[['3 tablets','por mapa'],['12 div/h','sozinho; uns 21 com boss rush, em 170+ mapas do MisoxShiru'],['Barato','para começar']],
+{id:'abyss',nome:'Abyss',sub:'Omen of Light',ic:'abyss',cor:'#2f6b36',tint:'#a8e0a0',glow:'#a6ff96',
+ desc:'Você fecha as fendas verdes do mapa e torce para a última abrir as Abyssal Depths, a área de baixo onde caem os omens caros. O mais desejado é o Omen of Light, que em 30/12 valia uns 19 divines.',
+ fatos:[['3 tablets','por mapa'],['12 div/h','só com Abyss. Junto com boss rush foi a uns 21, medido em mais de 170 mapas'],['Barato','é o farm mais em conta daqui para começar']],
  compra:[
- {t:'Budget',d:'O setup do MisoxShiru: 2 de Abyss e 1 de Delirium.',i:[
-  ['2x','Abyss Tablet, qualquer mod','','cerca de 4 chaos cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOzQoCMQyEX0VyXkSve_MdvImUrs1KoH80ibCUvrtZF5nDwDd8MB1YvCjD3KFUoZJhBsaXNr9EhDGBbBWN3ZaN-XTfqcD0s0x69P_uczC8UhRsx0DBcGXUUM5HuaxpwebK6pSRXcPkKVN-m_nxUXF_kcguXC9jPC1f_jFIaZ8AAAA'],
-  ['1x','Delirium Tablet, qualquer mod','Para gerar Grand Mirrors.','cerca de 14 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOywoCMQxFf0WyHkS3s_YT3ImUjs1IoC-aRJDSf5-Mg2QROPceuB1YvCjD3KFUoZJhBsaXNr9EhDGBfCsau2GkRppO9z0QmH6ieY_-r_gcDK8UBdsRUDBcGTWU8_Fc1rRgc2V1ysiuYfKUKb_N_PiouA9JZCuulzGedhu8MZDNogAAAA']]},
- {t:'Focado em Depths',d:'O setup do POEGuy e do Path of Evening: 3 iguais.',i:[
-  ['3x','Chance de Abyssal Depths','','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWO3QrCMAxGX0VyPcZ-LpTd-Q7eiZR2yyTQtaVJxTH67nZOyUXgfJzk24BFS2IYNvBByDsYgHFMURuLkCuQNWBhV7Myn247Fai-VpHu2z_Xbip4JisYj4CmggNjmnx9LOXSYjAqP6vEyCriosmRexbzpW3CvcVCpULb5Fz9TuA7WBpJ6v2n6s5dd-nbvmkgP8p8AMkQGXXBAAAA'],
-  ['3x','Depths + 1 mod bom','Effectiveness, raridades, Rare Monsters, recompensa em dobro nos pits e outros.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WRzWrDMBCEX6XobMLqf5Nb36G3Uox_lCKwJWNJpcH43btu0ktbnQSz3-wMq42l3OWS2GVjcck-BnZhyQ1l7frJsb1h-bY40p77W0pPL4eaWfPtItPr9jPvwkjy1U_ZrfeBH0lekitjPN2fNpS5d2sbr21JLrWrmzsffHgn50c3FXe0mD1V4LDvzWOF-1wmP_h8OjJbYYVAySUA298O5pE_xBLyfw1-2cFoDSD4mdUCJBgC0FYJxZUwWqIUNULas-SUg1XCGGXAKFTVEKEpgyNgjeCWgwCwsrpDKCkRlK4CGlFzodDSLf98wU73_QKGmUU2HwIAAA'],
-  ['3x','Depths + 2 mods bons','','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WRzWrDMBCEX6XobMJq9Zvc-g69lWL8oxSBLRlLKg3G7951k15CdRLMfrMzrDaWcpdLYpeNxSX7GNiFJTeUtesnx_aG5dviSHvtbym9vB1qZs2vi0zv29-8CyPJVz9lt94HfiR5Sa6M8XR_2lDm3q1tvLYludSubu588OGTnF_dVNzRYvZUgcO-N48V7nuZ_ODz6chs0SBawQUA2z8O5pE_xBLyfw2e7KCVAkB-ZrUAAZoAa6qE5BK1ElZgjRDmLDjl2CqhtdSgpZXVEFSUwS3YGsENBwQworoDpRAWpKoCylrFUVpDt3z-Atzpvj9W4-VxHwIAAA']]},
- {t:'Mapa lotado de Abyss',d:'Uma vez só, para o último mapa de uma Abyssal Fissure.',i:[
-  ['1x','Unforeseen Consequences','Unique de 1 uso. Põe de 14 a 18 abysses a mais.','cerca de 1,5 divine','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWMsQ2EMBAEW0EbUwHZixYgehEYWEtI_Jn3nQNkuXfsgHRmdzLUnCXFkBEuO4JggHJL0a0nUXqI-7GyWXyIVFK6MYjynygbFT3svtrgs96q3dRuVmnL1uo3v97JXrE_TmNsYilLeQCm2K_BfgAAAA'],
-  ['2x','Efetividade por pit fechado','Vai junto com o unique.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWO0QrCMAxFf0XyPMaEUWRv_oNvIqXdMgl0bWlScYz-u51T8hA4l5PcDViMZIZhgxCFgocBGMecjHUIpQFZI1Z2tSvz6bZTgeZrVem-_XPjp4pncoLpCGiqODLmKbTH0j4vFpMOs86MrBMuhjz5ZzVfxmXcWyxUK5y7UprfCXxHRyNJu__USvWqU_2lh_Ko8wEbBNm1wAAAAA']]},
- {t:'Mapa',i:[['10x','T15, efetividade 30%+ e raridade 35%+','Mais chance de omens nas Depths.','cerca de 1 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OywrCQAxFf6VkpdCFIt30OwQXUkqsUQKdB5N0UYb5dzOCWszunpMLN4Mo6iLQZwhROXjoQWhaEt5mgtKCrpGMXXAVDZ6a3ZkpNcduD-27a9Vr_nyhvxt-8KyUqhjKsIkZHMZxE_-MwydPowtevpRtz-lgM6pnTj_YlXovoIHeL8AAAAA']]}],
- passos:['Na árvore de Abyss, escolha a chance de omens e o Ulaman.','No mapa, feche todas as fendas. Só a última pode abrir as Abyssal Depths.','Nas Depths, vá até o fim. Os raros do final são os que mais dropam omens.','No Atlas, procure Abyssal Fissures: uma linha reta de mapas com o ícone de Abyss. O último sempre tem Depths com boss, que dropa um convite de 3 a 5 divines.','Nesse último mapa, troque para o setup com Unforeseen Consequences.'],
- dicas:['Os vídeos discordam sobre pagar por chance de Depths. POEGuy e Path of Evening dizem que é essencial. O MisoxShiru mediu só 1 ou 2 Depths a mais a cada 20 mapas. Compre se estiver barato.','Não faça só Abyss: junte com boss rush ou com as Fissures.','Sem raridade no personagem, o MisoxShiru prefere o Amanamu. Com raridade, o Ulaman.','No Atlas Master, Doryani é mais estável. Jado rende mais na opinião do Path of Evening.'],
- fontes:[yt('MisoxShiru','Euogs6ywvmw'),yt('POEGuy','sMqhhyvuVV4'),yt('Path of Evening','V6DEp4Mit2I'),yt('exilebrief (preços)','HcOwiGXjjNs')]},
+ {t:'Versão budget',d:'Dois de Abyss e um de Delirium. Esta foi a combinação do teste de mais de 170 mapas, então barato aqui não quer dizer ruim.',i:[
+  ['2x','Abyss Tablet com qualquer mod','Pode pegar o mais barato da lista.','cerca de 4 chaos cada','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOzQoCMQyEX0VyXkSve_MdvImUrs1KoH80ibCUvrtZF5nDwDd8MB1YvCjD3KFUoZJhBsaXNr9EhDGBbBWN3ZaN-XTfqcD0s0x69P_uczC8UhRsx0DBcGXUUM5HuaxpwebK6pSRXcPkKVN-m_nxUXF_kcguXC9jPC1f_jFIaZ8AAAA','abyss'],
+  ['1x','Delirium Tablet com qualquer mod','Ele está aqui para gerar Grand Mirrors, os que deixam mapas com 200% de Delirium.','cerca de 14 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWOywoCMQxFf0WyHkS3s_YT3ImUjs1IoC-aRJDSf5-Mg2QROPceuB1YvCjD3KFUoZJhBsaXNr9EhDGBfCsau2GkRppO9z0QmH6ieY_-r_gcDK8UBdsRUDBcGTWU8_Fc1rRgc2V1ysiuYfKUKb_N_PiouA9JZCuulzGedhu8MZDNogAAAA','delirium']]},
+ {t:'Versão intermediária',d:'Três tablets iguais, focados em abrir as Abyssal Depths mais vezes.',i:[
+  ['3x','Chance de Abyssal Depths','Só esse mod.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWO3QrCMAxGX0VyPcZ-LpTd-Q7eiZR2yyTQtaVJxTH67nZOyUXgfJzk24BFS2IYNvBByDsYgHFMURuLkCuQNWBhV7Myn247Fai-VpHu2z_Xbip4JisYj4CmggNjmnx9LOXSYjAqP6vEyCriosmRexbzpW3CvcVCpULb5Fz9TuA7WBpJ6v2n6s5dd-nbvmkgP8p8AMkQGXXBAAAA','abyss'],
+  ['3x','Depths e mais 1 mod bom','Effectiveness, raridade, Rare Monsters, recompensa em dobro nas fendas e outros parecidos.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WRzWrDMBCEX6XobMLqf5Nb36G3Uox_lCKwJWNJpcH43btu0ktbnQSz3-wMq42l3OWS2GVjcck-BnZhyQ1l7frJsb1h-bY40p77W0pPL4eaWfPtItPr9jPvwkjy1U_ZrfeBH0lekitjPN2fNpS5d2sbr21JLrWrmzsffHgn50c3FXe0mD1V4LDvzWOF-1wmP_h8OjJbYYVAySUA298O5pE_xBLyfw1-2cFoDSD4mdUCJBgC0FYJxZUwWqIUNULas-SUg1XCGGXAKFTVEKEpgyNgjeCWgwCwsrpDKCkRlK4CGlFzodDSLf98wU73_QKGmUU2HwIAAA','abyss']]},
+ {t:'Versão cara',d:'A mesma ideia, com o tablet mais completo.',i:[['3x','Depths e mais 2 mods bons','','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WRzWrDMBCEX6XobMJq9Zvc-g69lWL8oxSBLRlLKg3G7951k15CdRLMfrMzrDaWcpdLYpeNxSX7GNiFJTeUtesnx_aG5dviSHvtbym9vB1qZs2vi0zv29-8CyPJVz9lt94HfiR5Sa6M8XR_2lDm3q1tvLYludSubu588OGTnF_dVNzRYvZUgcO-N48V7nuZ_ODz6chs0SBawQUA2z8O5pE_xBLyfw2e7KCVAkB-ZrUAAZoAa6qE5BK1ElZgjRDmLDjl2CqhtdSgpZXVEFSUwS3YGsENBwQworoDpRAWpKoCylrFUVpDt3z-Atzpvj9W4-VxHwIAAA','abyss']]},
+ {t:'Mapa lotado de Abyss',d:'É para usar uma vez só, no último mapa de uma Abyssal Fissure. Explico o que é isso mais abaixo.',i:[
+  ['1x','Unforeseen Consequences','Unique de 1 uso. Coloca de 14 a 18 abysses a mais no mapa.','cerca de 1,5 divine','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWMsQ2EMBAEW0EbUwHZixYgehEYWEtI_Jn3nQNkuXfsgHRmdzLUnCXFkBEuO4JggHJL0a0nUXqI-7GyWXyIVFK6MYjynygbFT3svtrgs96q3dRuVmnL1uo3v97JXrE_TmNsYilLeQCm2K_BfgAAAA','unforeseen'],
+  ['2x','Efetividade por fenda fechada','Acompanha o unique. O bônus soma a cada fenda fechada, e aqui tem fenda de sobra.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAzWO0QrCMAxFf0XyPMaEUWRv_oNvIqXdMgl0bWlScYz-u51T8hA4l5PcDViMZIZhgxCFgocBGMecjHUIpQFZI1Z2tSvz6bZTgeZrVem-_XPjp4pncoLpCGiqODLmKbTH0j4vFpMOs86MrBMuhjz5ZzVfxmXcWyxUK5y7UprfCXxHRyNJu__USvWqU_2lh_Ko8wEbBNm1wAAAAA','abyss']]},
+ {t:'Mapas para este farm',i:[['10x','T15 com efetividade 30%+ e raridade 35%+','Ajuda a chance de omen nas Depths.','cerca de 1 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OywrCQAxFf6VkpdCFIt30OwQXUkqsUQKdB5N0UYb5dzOCWszunpMLN4Mo6iLQZwhROXjoQWhaEt5mgtKCrpGMXXAVDZ6a3ZkpNcduD-27a9Vr_nyhvxt-8KyUqhjKsIkZHMZxE_-MwydPowtevpRtz-lgM6pnTj_YlXovoIHeL8AAAAA','mapa']]}],
+ mestre:{q:'doryani',on:[3,5,4,7],intro:'O Doryani deixa os monstros mais fortes em todo mapa, sem depender de sorteio. Como o Abyss rende pelos monstros raros, isso conta bastante.',
+  por:{3:'Quanto mais mods no mapa, mais os monstros raros rendem, e são eles que dropam os omens nas Depths.',5:'Os monstros ficam 1 nível acima, o que também dá mais experiência. Economiza o espaço de um Irradiated Tablet.',4:'Faz boa dupla com mapa de efetividade, que é o que se usa neste farm.',7:'É um extra que aparece de vez em quando. Se precisar abrir mão de um ponto, tire este.'},
+  alt:'Build ainda fraca? Troque um dos pontos pelo Stitch the Flesh, que dá um portal a mais. O Jado é a outra opção, com Unexpected Missions, Partial Translations, Long Days e Mysterious Gifts. Tem quem ache que ele rende mais, só que varia muito de mapa para mapa.'},
+ passos:['Na árvore de Abyss do Atlas, pegue a chance de omens e escolha o Ulaman.','No mapa, siga as fendas e feche todas, porque só a última pode abrir as Abyssal Depths.','Abriu? Desça e vá até o fim. Os raros do final são os que mais dropam omens.','Fique de olho no Atlas procurando uma Abyssal Fissure, que é uma linha reta de mapas com o ícone de Abyss. O último mapa dela sempre tem Depths com boss, e ele dropa um convite de 3 a 5 divines.','Nesse último mapa, tire os tablets normais e use o kit do “Mapa lotado de Abyss”.'],
+ dicas:['Pagar por chance de Depths divide opiniões. Muita gente trata como essencial, mas no maior teste que encontrei a diferença foi de só 1 ou 2 Depths a mais a cada 20 mapas. Compre se estiver barato.','Fazer só Abyss deixa dinheiro na mesa. Junte com boss rush ou vá atrás das Fissures.','Se o seu personagem não tem raridade de item, o Amanamu costuma render mais. Com raridade, vá de Ulaman.']},
 
-{id:'mapas',nome:'Mapas T15',sub:'Mapas meta para comprar',cor:'#66543f',tint:'#e6cfae',glow:'#ffe7bf',
- desc:'O normal é até 6 mods. Os de 8 passaram por um Vaal Orb e são o topo. Cada mapa serve uma vez.',
- fatos:[['8 mods','para loot geral'],['6 mods','para ritual, com pack size'],['1 portal','com 6 mods ou mais: morreu, perdeu']],
+{id:'mapas',nome:'Mapas T15',sub:'Quais mapas comprar',ic:'mapa',cor:'#66543f',tint:'#e6cfae',glow:'#ffe7bf',
+ desc:'O mapa bom muda conforme o farm. Um waystone normal vai até 6 mods, e os de 8 são mapas que alguém corrompeu com Vaal Orb e deu sorte. São os mais procurados, e cada um serve uma vez só.',
+ fatos:[['8 mods','para loot geral, Expedition e Doryani'],['6 mods','para Ritual, desde que tenha pack size'],['1 portal','em mapa de 6 mods ou mais. Morreu, perdeu o mapa']],
  compra:[
- {t:'Loot geral',d:'De 1 exalt a uns 4 ou 5 divines, conforme os bônus.',i:[
-  ['8','Efetividade 30%+','O mais meta. Os monstros ficam bem mais fortes.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12O2wrCQAxEf6XkSaGIIoL0OwQfpCxpNysL3Qt7KZay_25qUYp5CTmTGWaGmDDlCM0MziftLDQQqc8Bu4Gg1JAmT8zuOMXkLFW7m6ZQnS57qD9etj7m7xdayVjpIVFYBS0Z-0hZusO6hM2moyCcEqiUfgnjZGTXiEOmpYfRXOJaSlvaTRZz9GJz_ikGn7rnLBt_dMk5H8syb115tyroAAAA'],
-  ['8','Raridade de item 40%+','Mais drop raro sem endurecer tanto os monstros.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12O3QrCMAxGX2XkSmGIgoLsOQQvZJTMphDY2tKf4Rh9dzOHMsxNyPlyQmaICVOO0MzgfGJnoYFIzxyw6wlKDWnyJOyOU0zOUrW7MYXqdNlD_XFFfczfLbRasOE-UVgD1oJ9pKzdYW3K5qGjoJxRaAy_1OB0FGvEPtPyx8DyxLWUtrSbW8LRq834lzCHn3w-lqXeZFtMfN0AAAA'],
-  ['8','Qualquer bônus','Os mais baratos de 8 mods.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02OywrCMBBFf6XMSqEILgTpdwgupITUTCCQF5mkWML8u6NFcHXh3DnD7UBV10YwdUi5uhRhAsJnK3rxCDxC3TIKu-uNaoo4HG4Oy3C-HGH8uqI--u9KRyPYOl-x7IUzgjNhM-m0h4otLFhUskpb614qJENirdo3_OwITkZcmWee_3515je963-erQAAAA']]},
- {t:'Ritual',i:[['6+','Pack size 20%+','O que o Fubgun recomenda.','2 a 3 exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OwQrCMBBEf6XsSaGICnrodwgepIRts4Fgm4RsItaQfze1iMW9LPtmZ5gEHDBEhiaBdUFbAw0w9dFjNxDkGsLkqLArThysoWpz0eSrw2kL9cdbrLf0_UIjC1Z6COQXQcuCHVOUdrcsYeLYkRdWCVRKP8VoJRfXA4dIc49RlxLnnNvcrrIKRydW55_isL-zfv0Sjvs8zxvLtrdX4gAAAA']]},
- {t:'Abyss',i:[['—','Efetividade 30%+ e raridade 35%+','O que o MisoxShiru usa nas Depths.','cerca de 1 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OywrCQAxFf6VkpdCFIt30OwQXUkqsUQKdB5N0UYb5dzOCWszunpMLN4Mo6iLQZwhROXjoQWhaEt5mgtKCrpGMXXAVDZ6a3ZkpNcduD-27a9Vr_nyhvxt-8KyUqhjKsIkZHMZxE_-MwydPowtevpRtz-lgM6pnTj_YlXovoIHeL8AAAAA']]}],
- passos:['Escolha o bônus pelo farm: efetividade e raridade para loot geral, pack size para ritual.','Leia os mods antes de comprar. A busca não tira os perigosos para a sua build.','Veio pouco resultado? Baixe o mínimo no próprio site do trade.'],
- dicas:['Para fazer em casa: 1 Orb of Alchemy, 2 Exalted Orbs e 1 Vaal Orb, uns 7 exalts por mapa. Não há garantia de sair com 8 mods.','Para rush de Atziri, qualquer mapa barato serve.','O número ao lado de cada opção é a quantidade de mods.'],
- fontes:[yt('Fubgun, expedition','dhq32DLp5wM'),yt('Fubgun, ritual','YeWhDxU3HnU'),yt('exilebrief','t2a4OzRNWlc'),yt('MostlyHuman','BxBRuqAUGWc'),yt('Ky','Q_rsExklRmI')]}
+ {t:'Versão budget',d:'Para rodar muito mapa sem pensar no preço de cada um.',i:[['8 mods','T15 com qualquer bônus','Ordene pelo mais barato. Com o Doryani, a quantidade de mods já faz boa parte do trabalho.','a partir de 1 exalt','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02OywrCMBBFf6XMSqEILgTpdwgupITUTCCQF5mkWML8u6NFcHXh3DnD7UBV10YwdUi5uhRhAsJnK3rxCDxC3TIKu-uNaoo4HG4Oy3C-HGH8uqI--u9KRyPYOl-x7IUzgjNhM-m0h4otLFhUskpb614qJENirdo3_OwITkZcmWee_3515je963-erQAAAA','mapa']]},
+ {t:'Versão cara',d:'O preço vai subindo conforme o bônus, até uns 4 ou 5 divines nos melhores.',i:[
+  ['8 mods','Efetividade 30%+','O mais procurado para loot geral. Os monstros ficam bem mais fortes, então teste um antes de comprar dez.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12O2wrCQAxEf6XkSaGIIoL0OwQfpCxpNysL3Qt7KZay_25qUYp5CTmTGWaGmDDlCM0MziftLDQQqc8Bu4Gg1JAmT8zuOMXkLFW7m6ZQnS57qD9etj7m7xdayVjpIVFYBS0Z-0hZusO6hM2moyCcEqiUfgnjZGTXiEOmpYfRXOJaSlvaTRZz9GJz_ikGn7rnLBt_dMk5H8syb115tyroAAAA','mapa'],
+  ['8 mods','Raridade de item 40%+','Mais drop raro sem endurecer tanto os monstros. Boa escolha para build mediana.','','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12O3QrCMAxGX2XkSmGIgoLsOQQvZJTMphDY2tKf4Rh9dzOHMsxNyPlyQmaICVOO0MzgfGJnoYFIzxyw6wlKDWnyJOyOU0zOUrW7MYXqdNlD_XFFfczfLbRasOE-UVgD1oJ9pKzdYW3K5qGjoJxRaAy_1OB0FGvEPtPyx8DyxLWUtrSbW8LRq834lzCHn3w-lqXeZFtMfN0AAAA','mapa']]},
+ {t:'Mapa certo para cada farm',i:[
+  ['6 mods','Ritual: pack size 20%+','','2 a 3 exalts','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OwQrCMBBEf6XsSaGICnrodwgepIRts4Fgm4RsItaQfze1iMW9LPtmZ5gEHDBEhiaBdUFbAw0w9dFjNxDkGsLkqLArThysoWpz0eSrw2kL9cdbrLf0_UIjC1Z6COQXQcuCHVOUdrcsYeLYkRdWCVRKP8VoJRfXA4dIc49RlxLnnNvcrrIKRydW55_isL-zfv0Sjvs8zxvLtrdX4gAAAA','ritual'],
+  ['T15','Abyss: efetividade 30%+ e raridade 35%+','','cerca de 1 chaos','https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12OywrCQAxFf6VkpdCFIt30OwQXUkqsUQKdB5N0UYb5dzOCWszunpMLN4Mo6iLQZwhROXjoQWhaEt5mgtKCrpGMXXAVDZ6a3ZkpNcduD-27a9Vr_nyhvxt-8KyUqhjKsIkZHMZxE_-MwydPowtevpRtz-lgM6pnTj_YlXovoIHeL8AAAAA','abyss']]}],
+ mestre:{q:'doryani',on:[3,1,4,7],intro:'Para rodar mapa de 8 mods atrás de loot geral, vá de Doryani. O Evolutionary Pressure paga por mod do mapa, então ele e o mapa de 8 mods foram feitos um para o outro.',
+  por:{3:'Em 8 mods soma 16% de efetividade, 8% de raridade e 24% na chance de mods dos monstros raros.',1:'Mapa de 8 mods só dá um portal. Com este ponto você tem dois, e uma morte boba não custa o mapa.',4:'Você já pagou pelos mods do mapa, e este ponto faz eles renderem mais.',7:'É um extra que aparece de vez em quando. Se precisar abrir mão de um ponto, tire este.'},
+  alt:'Se o seu personagem ainda sofre em mapa de 8 mods, o Jado é mais tranquilo. Use Partial Translations, Unexpected Missions e Keen Appraisal, com mapas mais simples.'},
+ passos:['Decida o farm primeiro. Efetividade e raridade são para loot geral, pack size é para Ritual, e para o rush de Atziri qualquer mapa barato resolve.','Abra a busca aqui do site e ordene pelo menor preço.','Leia os mods antes de comprar. A busca não sabe qual é a sua build e pode trazer um mod que ela não aguenta.','Compre um ou dois e teste. Se foi tranquilo, volte e compre dez.','Apareceu pouco resultado? Baixe o valor mínimo ali mesmo, nos filtros do site do trade.'],
+ dicas:['Para fazer em casa você usa 1 Orb of Alchemy, 2 Exalted Orbs e 1 Vaal Orb, uns 7 exalts por mapa. O Vaal Orb é sorte, então não conte com 8 mods sempre.','Morrer num mapa de 8 mods custa o mapa, os usos dos tablets e o tempo. Se está morrendo muito, desça para 6 mods.']}
 ];
 
 const menu=document.getElementById('menu'),main=document.getElementById('farm');
-menu.innerHTML=FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.cor}">${icon(f.id)}<span><b>${f.nome}</b><small>${f.sub}</small></span></a>`).join('');
+menu.innerHTML=FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.cor}"><img src="img/${f.ic}.webp" alt="" width="36" height="36"><span><b>${f.nome}</b><small>${f.sub}</small></span></a>`).join('');
 
-const item=([q,n,d,p,u])=>`<a class="item" href="${u}" target="_blank" rel="noopener noreferrer"><div class="q">${q}</div><div><b>${n}</b>${d||p?`<span>${[d,p&&`Preço: ${p}.`].filter(Boolean).join(' ')}</span>`:''}</div><em>Abrir no trade</em></a>`;
+const item=([q,n,d,p,u,ic])=>`<a class="item" href="${u}" target="_blank" rel="noopener noreferrer"><div class="q">${q}</div><img src="img/${ic}.webp" alt="" loading="lazy" width="52" height="52"><div><b>${n}</b>${d?`<span>${d}</span>`:''}${p?`<span class="p">Preço: ${p}</span>`:''}</div><em>Abrir no trade</em></a>`;
+
+const no=(q,i,on)=>`<div class="no${on?' on':''}" title="${nome(MESTRES[q].nos[i])}"><img src="img/${q}${i}.webp" alt="${nome(MESTRES[q].nos[i])}${on?' (marcado)':''}" loading="lazy"></div>`;
+const mestre=({q,on,intro,por,alt})=>{const m=MESTRES[q];return`<section style="--luz:${m.luz}"><h2>Melhor mestre: ${m.nome}</h2><p class="lead">${intro}</p>
+<div class="mestre"><div class="painel"><h3>${m.painel}</h3><p class="pts">Points: 0 (4)</p><div class="in"><div class="foto" role="img" aria-label="${m.nome}" style="background-image:url(img/${q}.jpg)"></div><div class="nos">${m.ordem.map(i=>no(q,i,on.includes(i))).join('')}</div></div></div>
+<ul class="por">${on.map(i=>`<li>${no(q,i,true)}<div><b>${m.nos[i][0]}</b><small>${m.nos[i][1]}</small>${por[i]}</div></li>`).join('')}</ul></div>
+<p class="obs">${alt}</p><p class="obs">${m.abre} Você pode trocar de mestre e de pontos entre um mapa e outro, então teste à vontade.</p></section>`};
 
 const show=()=>{
  const f=FARMS.find(x=>'#'+x.id===location.hash)||FARMS[0];
  document.documentElement.style.setProperty('--farm',f.cor);
  document.documentElement.style.setProperty('--tint',f.tint);
+ document.documentElement.style.setProperty('--glow',f.glow);
  for(const a of menu.children)a.hash==='#'+f.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- main.innerHTML=`<header><div><h1>${f.nome}</h1><p>${f.desc}</p></div>${slab(f.id,f.glow)}</header>
+ main.innerHTML=`<header><div><h1>${f.nome}</h1><p>${f.desc}</p></div><img src="img/${f.ic}.webp" alt=""></header>
 <div class="facts">${f.fatos.map(([a,b])=>`<div><strong class="big">${a}</strong><span>${b}</span></div>`).join('')}</div>
 <section><h2>O que comprar</h2>${f.compra.map(g=>`<div class="tier"><h3>${g.t}</h3>${g.d?`<p>${g.d}</p>`:''}${g.i.map(item).join('')}</div>`).join('')}</section>
+${mestre(f.mestre)}
 <section class="cols"><div><h2>Como funciona</h2><ol>${f.passos.map(p=>`<li><span>${p}</span></li>`).join('')}</ol></div><div><h2>Dicas</h2><ul class="tips">${f.dicas.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>
-<footer><p>Fontes: ${f.fontes.join(', ')}.</p><p>As buscas são da liga softcore Conquerors of Wraeclast, só com compra instantânea. Tablets raros vêm filtrados com os 10 usos. Os preços são os citados nos vídeos e guias, de 18 a 30/12/2026, e mudam todo dia.</p><p>Site de fã, sem ligação com a Grinding Gear Games.</p></footer>`;
+<footer><p>As buscas são da liga softcore Conquerors of Wraeclast e só mostram compra instantânea. Os tablets raros já vêm filtrados com os 10 usos.</p><p>Os preços foram anotados entre 18 e 30/12/2026 e mudam todo dia. Use como referência e confira no trade antes de pagar.</p><p>Site de fã, sem ligação com a Grinding Gear Games. Os ícones e a arte dos mestres são do Path of Exile 2 e pertencem a ela.</p></footer>`;
 };
 addEventListener('hashchange',()=>{show();main.focus({preventScroll:true});scrollTo(0,innerWidth>640?0:main.offsetTop)});
 show();
