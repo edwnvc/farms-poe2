@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Grenze:wght@600;700&display=swap">
 <style>
-:root{--bg:#1b1816;--side:#131110;--line:#3b342f;--ink:#f2eadf;--dim:#bdb1a4;--bone:#efe3cf;--farm:#8e1f2b;--tint:#f0a3a0}
+:root{--lat:232px;--bg:#1b1816;--side:#131110;--line:#3b342f;--ink:#f2eadf;--dim:#bdb1a4;--bone:#efe3cf;--farm:#8e1f2b;--tint:#f0a3a0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -15,7 +15,7 @@ h1,h2,h3,.big{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0;text-wr
 p,ul,ol{margin:0}
 a{color:var(--tint)}
 :focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:var(--lat) minmax(0,1fr);min-height:100vh}
 
 aside{background:var(--side);padding:28px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
 aside h2{font-size:30px;padding:0 12px 16px}
@@ -32,7 +32,7 @@ header{background:var(--farm);display:grid;grid-template-columns:minmax(0,1fr) m
 header>div{padding:clamp(28px,4vw,52px) 0;align-self:center}
 h1{font-size:clamp(36px,5.2vw,52px)}
 header p{margin-top:14px;max-width:52ch;font-size:18px}
-header>img{width:min(168px,82%);justify-self:center;filter:drop-shadow(0 0 26px var(--glow)) drop-shadow(0 10px 10px #0008)}
+header>img{width:min(168px,82%);justify-self:center;filter:drop-shadow(0 0 26px var(--glow))}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#25201d}
 .facts div{padding:18px clamp(14px,2.4vw,28px);border-left:1px solid var(--line)}
 .facts div:first-child{border:0;padding-left:clamp(18px,4vw,52px)}
@@ -62,11 +62,8 @@ h3{font-size:22px;color:var(--tint)}
 .painel .in{display:grid;grid-template-columns:36% minmax(0,1fr)}
 .painel .foto{background:center 20%/cover;border-right:1px solid #463a2b}
 .nos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;background:#1f1b18}
-.no{position:relative;aspect-ratio:1;border-radius:7px;overflow:hidden;isolation:isolate}
+.no{position:relative;aspect-ratio:1;border-radius:7px;overflow:hidden}
 .no img{width:100%;height:100%;display:block}
-.nos .no:not(.on) img{filter:brightness(.55) saturate(.6)}
-.no.on img{filter:grayscale(1) brightness(2.1) contrast(1.35) invert(1)}
-.no.on::before{content:"";position:absolute;inset:0;z-index:1;background:var(--luz);mix-blend-mode:multiply}
 .no.on::after{content:"";position:absolute;inset:0;z-index:2;border-radius:7px;box-shadow:inset 0 0 0 5px #2a2118,inset 0 0 0 6px #c79a4b}
 .por{list-style:none;padding:0}
 .por li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -94,15 +91,22 @@ ol li::before{content:counter(n);font:700 32px/1 Grenze,Georgia,serif;color:var(
 .app.home{display:block}
 .app.home aside{display:none}
 .hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden;background:#05070b;isolation:isolate}
-.hero .arte{position:absolute;inset:0 auto auto 17%;width:100%;height:90%;object-fit:cover;object-position:50% 40%;z-index:-2;-webkit-mask:linear-gradient(90deg,#0000 0,#000 34%);mask:linear-gradient(90deg,#0000 0,#000 34%)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .arte{position:absolute;inset:0 auto auto 17%;width:100%;height:90%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0 auto auto 17%;width:100%;height:90%;z-index:-1;background:linear-gradient(90deg,#05070b 0,#05070b00 34%)}
+.fagulhas{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fagulhas i{position:absolute;bottom:0;width:var(--t);height:var(--t);background:radial-gradient(closest-side,#eef4ff,#c9dcff 16%,#6d9bff66 30%,#6d9bff00);animation:sobe var(--d) linear var(--a) infinite}
+@keyframes sobe{0%{transform:none;opacity:0}12%{opacity:1}30%{opacity:.35}45%{opacity:1}62%{opacity:.3}75%{opacity:.8}100%{transform:translate(var(--v),-96svh);opacity:0}}
 .titulo{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(20px,6vw,88px) 40px;max-width:760px}
 .titulo h1{font-size:clamp(54px,8.6vw,118px);line-height:.88;color:#f4ead6;text-shadow:0 3px 0 #0a0e18,0 0 50px #7fa8ff66}
 .titulo p{margin-top:24px;font-size:20px;max-width:40ch;text-shadow:0 1px 10px #000}
 .bancada{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 clamp(12px,4vw,60px);background:linear-gradient(#0000 0 74px,#7c8494 74px 77px,#30343d 77px,#1b1816 100%)}
 .bancada a{display:grid;align-content:start;justify-items:center;text-align:center;color:var(--ink);text-decoration:none;padding:0 8px 30px}
-.bancada img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 7px #000b);transition:transform .22s ease-out,filter .22s}
-.bancada a:hover img,.bancada a:focus-visible img{transform:translateY(-14px);filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 24px 9px #0009)}
+.bancada img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 7px #000b);transition:transform .22s ease-out}
+.bancada a{position:relative}
+.bancada a::before{content:"";position:absolute;top:-42px;left:50%;width:200px;height:200px;margin-left:-100px;background:radial-gradient(closest-side,var(--c),#0000);opacity:0;transition:opacity .22s}
+.bancada a>*{position:relative}
+.bancada a:hover::before,.bancada a:focus-visible::before{opacity:.5}
+.bancada a:hover img,.bancada a:focus-visible img{transform:translateY(-14px)}
 .bancada b{font:700 27px/1.1 Grenze,Georgia,serif;margin-top:12px}
 .bancada span{color:var(--dim);font-size:16px;line-height:1.35;margin-top:3px}
 .bancada a:hover b,.bancada a:focus-visible b{color:var(--c)}
@@ -121,7 +125,7 @@ ol li::before{content:counter(n);font:700 32px/1 Grenze,Georgia,serif;color:var(
 footer{padding:clamp(28px,4vw,48px) clamp(18px,4vw,52px) 44px;color:var(--dim);font-size:15px;max-width:1120px}
 footer p+p{margin-top:8px}
 
-@media(max-width:900px){.hero .arte{inset:0 0 auto;height:76%;-webkit-mask:linear-gradient(#000 48%,#0000);mask:linear-gradient(#000 48%,#0000)}.titulo{justify-content:flex-end;padding-bottom:34px}.app{grid-template-columns:196px minmax(0,1fr)}aside{padding-inline:8px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}#menu a{padding:8px;gap:9px}header{grid-template-columns:minmax(0,1fr) 30%}.mestre{grid-template-columns:minmax(0,1fr)}.painel{max-width:480px}}
+@media(max-width:900px){.hero .arte,.hero::before{inset:0 0 auto;height:76%}.hero::before{background:linear-gradient(#05070b00 48%,#05070b)}.titulo{justify-content:flex-end;padding-bottom:34px}:root{--lat:196px}aside{padding-inline:8px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}#menu a{padding:8px;gap:9px}header{grid-template-columns:minmax(0,1fr) 30%}.mestre{grid-template-columns:minmax(0,1fr)}.painel{max-width:480px}}
 @media(max-width:640px){
 .app{display:block}
 aside{position:static;height:auto;padding:16px 14px}
@@ -137,7 +141,8 @@ header{grid-template-columns:minmax(0,1fr) 28%}
 .nos{gap:9px;padding:11px}
 .item em{grid-column:1/-1;margin-top:8px}
 .hero{min-height:0}
-.hero .arte{inset:0;height:400px;-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+.hero .arte,.hero::before{inset:0;height:400px}
+.hero::before{background:linear-gradient(#05070b00 45%,#05070b)}
 .titulo{padding:270px 20px 26px}
 .titulo p{margin-top:14px;font-size:18px}
 .bancada{grid-template-columns:minmax(0,1fr);padding:0;background:#1b1816}
@@ -145,13 +150,37 @@ header{grid-template-columns:minmax(0,1fr) 28%}
 .bancada img{width:72px;height:72px;grid-row:1/3}
 .bancada b{align-self:end;margin:0}
 .bancada span{align-self:start}
+.bancada a::before{display:none}
 .bancada a:hover img,.bancada a:focus-visible img{transform:none}
 .linha{grid-template-columns:96px minmax(0,1fr)}
 .linha .drop{flex-direction:column;justify-content:center;height:auto}
 .linha .drop img{height:auto;width:100%;max-height:72px}
 .linha .custo{grid-column:2}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Capa <-> farm: portal que abre no ícone clicado. Farm <-> farm: a página desliza por baixo do menu. */
+.anel{display:none;position:fixed;left:calc(var(--x) - 200px);top:calc(var(--y) - 200px);width:400px;height:400px;pointer-events:none;view-transition-name:anel}
+[data-ir=abre] .anel,[data-ir=fecha] .anel{display:block}
+::view-transition{background:#05070b}
+::view-transition-group(*){animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-ir=abre]::view-transition-new(root){animation:portal .65s cubic-bezier(.5,.1,.3,1) both}
+[data-ir=abre]::view-transition-old(root){animation:mergulha .65s cubic-bezier(.5,.1,.3,1) both;transform-origin:var(--x) var(--y)}
+[data-ir=abre]::view-transition-new(anel){animation:anel .65s cubic-bezier(.5,.1,.3,1) both}
+[data-ir=fecha]::view-transition-old(root){z-index:1;animation:portal .6s cubic-bezier(.6,0,.4,1) reverse both}
+[data-ir=fecha]::view-transition-new(root){animation:mergulha .6s cubic-bezier(.6,0,.4,1) reverse both;transform-origin:var(--x) var(--y)}
+[data-ir=fecha]::view-transition-new(anel){animation:anel .6s cubic-bezier(.6,0,.4,1) reverse both}
+[data-ir=direita]::view-transition-old(root){animation:sai .45s cubic-bezier(.3,.7,.2,1) both;--p:-1}
+[data-ir=direita]::view-transition-new(root){animation:entra .45s cubic-bezier(.3,.7,.2,1) both;--p:1}
+[data-ir=esquerda]::view-transition-old(root){animation:sai .45s cubic-bezier(.3,.7,.2,1) both;--p:1}
+[data-ir=esquerda]::view-transition-new(root){animation:entra .45s cubic-bezier(.3,.7,.2,1) both;--p:-1}
+@media(min-width:641px){[data-ir=direita] aside,[data-ir=esquerda] aside{view-transition-name:lateral}
+[data-ir=direita]::view-transition-new(root){clip-path:inset(0 0 0 var(--lat))}}
+@keyframes portal{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes mergulha{to{transform:scale(1.25);opacity:.35}}
+@keyframes anel{from{transform:scale(0)}to{transform:scale(var(--s))}}
+@keyframes sai{to{transform:translateX(calc(var(--p)*35%));opacity:.25}}
+@keyframes entra{from{transform:translateX(calc(var(--p)*100%))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fagulhas{display:none}}
 </style>
 </head>
 <body>
@@ -159,15 +188,16 @@ header{grid-template-columns:minmax(0,1fr) 28%}
 <aside><h2>Farms</h2><nav id="menu" aria-label="Farms"></nav></aside>
 <main id="farm" tabindex="-1" style="outline:0"></main>
 </div>
+<img class="anel" alt="">
 <script>
 {
 // Nós na ordem em que aparecem no painel do jogo. O número é o do arquivo do ícone.
 const MESTRES={
-jado:{painel:"Jado's Spycraft",nome:'Jado',luz:'#ffa53a',ordem:[3,2,1,5,6,4,7,9,8,12,10,11],abre:'O Jado é liberado completando um mapa de anomalia perto do começo do Atlas.',nos:{1:'Trove Seekers',2:'In The Wrong Hands',4:'Unforeseen Threats',5:'Mysterious Gifts',6:'Secrets of the Azmeri',8:'Stolen Relics',12:'Ancient Activations',
+jado:{painel:"Jado's Spycraft",nome:'Jado',ordem:[3,2,1,5,6,4,7,9,8,12,10,11],abre:'O Jado é liberado completando um mapa de anomalia perto do começo do Atlas.',nos:{1:'Trove Seekers',2:'In The Wrong Hands',4:'Unforeseen Threats',5:'Mysterious Gifts',6:'Secrets of the Azmeri',8:'Stolen Relics',12:'Ancient Activations',
 3:['Unexpected Missions','Waystone corrompido vem com 1 mod aleatório a mais e, em mapa básico, abre uma área aleatória.'],7:['Partial Translations','Os mods dos tablets ganham de 0 a 40% de efeito, sorteado.'],9:['Long Days','20% mais chance de conteúdo extra aleatório no mapa.'],10:['Keen Appraisal','50% mais chance de itens excepcionais.'],11:['Untold Histories','35% mais chance de achar Lineage Supports. Pinnacle Bosses levam 35% menos dano e têm 50% mais chance de dropar um.']}},
-doryani:{painel:"Doryani's Science",nome:'Doryani',luz:'#ff3a2c',ordem:[3,1,2,5,4,6,8,9,7,12,10,11],abre:'O Doryani é liberado limpando um nexo de corrupção no Atlas.',nos:{2:'Archaic Corruption',6:'Careful Procurement',8:'Mechanical Guardians',9:'Hidden Patterns',10:'Dam the River',11:'Remnants of Greatness',12:'Head of the Snake',
+doryani:{painel:"Doryani's Science",nome:'Doryani',ordem:[3,1,2,5,4,6,8,9,7,12,10,11],abre:'O Doryani é liberado limpando um nexo de corrupção no Atlas.',nos:{2:'Archaic Corruption',6:'Careful Procurement',8:'Mechanical Guardians',9:'Hidden Patterns',10:'Dam the River',11:'Remnants of Greatness',12:'Head of the Snake',
 1:['Stitch the Flesh','Os mapas têm um revive a mais, até o limite de 6.'],3:['Evolutionary Pressure','Para cada mod do mapa: 1% de raridade, 2% de efetividade e 3% na chance de mods dos monstros raros.'],4:['Improved Calibration','Os waystones têm 25% mais efeito de prefixos ou de sufixos.'],5:['Disengaged Safeties','As áreas dos mapas ficam irradiadas.'],7:['Volatile Connection','15% de chance de a área ser Cleansed ou Corrupted.']}}
-,hilda:{painel:"Hilda's Hunting",nome:'Hilda',luz:'#38a6ff',ordem:[1,2,3,5,4,6,9,7,8,11,12,10],abre:'A Hilda é liberada no acampamento dela, um pouco a sudoeste do começo do Atlas.',nos:{2:'Mighty Prey',3:'Contagious Carrion',4:'Dangerous Game',6:'Will of the Draíocht',7:'Call of the Spirits',9:'Lethal Adaptation',11:'Gutting and Skinning',12:'Claimed Territories',
+,hilda:{painel:"Hilda's Hunting",nome:'Hilda',ordem:[1,2,3,5,4,6,9,7,8,11,12,10],abre:'A Hilda é liberada no acampamento dela, um pouco a sudoeste do começo do Atlas.',nos:{2:'Mighty Prey',3:'Contagious Carrion',4:'Dangerous Game',6:'Will of the Draíocht',7:'Call of the Spirits',9:'Lethal Adaptation',11:'Gutting and Skinning',12:'Claimed Territories',
 1:['Breeding Season','15% mais monstros raros, com 25% mais chance de virem com mods.'],5:['Soul Eaters','Os bosses ganham 2% de efetividade a cada 100 de Power dos monstros mortos na área.'],8:['Ancient Inscriptions','8% mais efeito nos mods dos tablets para cada tipo diferente de tablet no mapa.'],10:['Patient Battue','25% de chance de um raro virar um boss de mapa aleatório, e 5% de chance de virarem mais três.']}}
 };
 const nome=n=>[].concat(n)[0];
@@ -350,8 +380,8 @@ menu.innerHTML=`<a href="#inicio" style="--c:#5a4632"><img src="img/divine.webp"
 
 const item=([q,n,d,p,u,ic])=>`<a class="item" href="${u}" target="_blank" rel="noopener noreferrer"><div class="q">${q}</div><img src="img/${ic}.webp" alt="" loading="lazy" width="52" height="52"><div><b>${n}</b>${d?`<span>${d}</span>`:''}${p?`<span class="p">Preço: ${p}</span>`:''}</div><em>Abrir no trade</em></a>`;
 
-const no=(q,i,on)=>`<div class="no${on?' on':''}" title="${nome(MESTRES[q].nos[i])}"><img src="img/${q}${i}.webp" alt="${nome(MESTRES[q].nos[i])}${on?' (marcado)':''}" loading="lazy"></div>`;
-const mestre=({q,on,intro,por,alt})=>{const m=MESTRES[q];return`<section style="--luz:${m.luz}"><h2>Melhor mestre: ${m.nome}</h2><p class="lead">${intro}</p>
+const no=(q,i,on)=>`<div class="no${on?' on':''}" title="${nome(MESTRES[q].nos[i])}"><img src="img/${q}${i}${on?'-on':''}.webp" alt="${nome(MESTRES[q].nos[i])}${on?' (marcado)':''}" loading="lazy"></div>`;
+const mestre=({q,on,intro,por,alt})=>{const m=MESTRES[q];return`<section><h2>Melhor mestre: ${m.nome}</h2><p class="lead">${intro}</p>
 <div class="mestre"><div class="painel"><h3>${m.painel}</h3><p class="pts">Points: 0 (4)</p><div class="in"><div class="foto" role="img" aria-label="${m.nome}" style="background-image:url(img/${q}.jpg)"></div><div class="nos">${m.ordem.map(i=>no(q,i,on.includes(i))).join('')}</div></div></div>
 <ul class="por">${on.map(i=>`<li>${no(q,i,true)}<div><b>${m.nos[i][0]}</b><small>${m.nos[i][1]}</small>${por[i]}</div></li>`).join('')}</ul></div>
 <p class="obs">${alt}</p><p class="obs">${m.abre} Você pode trocar de mestre e de pontos entre um mapa e outro, então teste à vontade.</p></section>`};
@@ -369,31 +399,26 @@ abyss:[['omenlight','echoes'],'Omens das Abyssal Depths. O Omen of Light valia u
 xp:[['at-ShrinesNode'],'Level, até o 100. Mapa T16, tablets de experiência e o Enlightening Shrine.','3 a 9 chaos','nos três tablets'],
 mapas:[['mapa'],'Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','A partir de 1 exalt','por mapa']
 };
-const inicio=()=>`<div class="hero"><img class="arte" src="img/capa.webp" alt="Arte oficial do Path of Exile 2: figura encapuzada de olhos azuis erguendo a mão"><canvas aria-hidden="true"></canvas>
+const inicio=()=>`<div class="hero"><img class="arte" src="img/capa.webp" alt="Arte oficial do Path of Exile 2: figura encapuzada de olhos azuis erguendo a mão">${fagulhas()}
 <div class="titulo"><h1>Farms de PoE 2</h1><p>Escolha um farm para ver como ele funciona, qual mestre usar, o que pegar no Atlas e o que comprar, com a busca do trade já pronta.</p></div>
 <nav class="bancada" aria-label="Escolha um farm">${FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.glow}"><img src="img/${f.ic}.webp" alt=""><b>${f.nome}</b><span>${f.sub}</span></a>`).join('')}</nav></div>
 <section class="comeco"><h2>Quanto custa e o que você caça</h2><p>O valor é o da versão mais barata de cada farm. Dentro da página tem as versões mais caras, para quando você quiser subir de nível.</p>
 ${FARMS.map(f=>{const[ic,t,c,q]=INICIO[f.id];return`<a class="linha" href="#${f.id}" style="--c:${f.tint}"><div class="drop">${ic.map(i=>`<img src="img/${i}.webp" alt="" loading="lazy">`).join('')}</div><div><h3>${f.nome}</h3><p>${t}</p></div><div class="custo"><strong>${c}</strong>${q}</div></a>`}).join('')}</section>`;
 
-// Fagulhas azuis subindo. Param quando a página inicial sai da tela.
-const fagulhas=c=>{
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const x=c.getContext('2d'),nova=y=>({x:Math.random(),y,v:.0006+Math.random()*.0014,r:.6+Math.random()*1.7,f:Math.random()*6}),P=Array.from({length:46},()=>nova(Math.random()));
- const q=t=>{
-  if(!c.isConnected)return;
-  if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
-  x.clearRect(0,0,c.width,c.height);x.globalCompositeOperation='lighter';
-  P.forEach((p,i)=>{p.y-=p.v;if(p.y<0)p=P[i]=nova(1);x.globalAlpha=Math.min(1,p.y*1.6)*(.55+.45*Math.sin(t/260+p.f));x.fillStyle='#c9dcff';x.shadowColor='#6d9bff';x.shadowBlur=8;x.beginPath();x.arc((p.x+Math.sin(t/1900+p.f)*.012)*c.width,p.y*c.height,p.r,0,7);x.fill()});
-  requestAnimationFrame(q)};
- requestAnimationFrame(q)};
+// Fagulhas azuis subindo na capa:
+const parado=matchMedia('(prefers-reduced-motion:reduce)');
+// só transform e opacity, para o navegador animar sem redesenhar nada na rolagem
+const fagulhas=()=>'<div class="fagulhas" aria-hidden="true">'+Array.from({length:40},()=>{const n=(a,b)=>(a+Math.random()*(b-a)).toFixed(1),t=n(6,15);return`<i style="left:${n(0,98)}%;--t:${n(8,24)}px;--d:${t}s;--a:-${n(0,15)}s;--v:${n(-40,40)}px"></i>`}).join('')+'</div>';
 
 const rodape=`<footer><p>As buscas são da liga softcore Conquerors of Wraeclast e só mostram compra instantânea. Os tablets raros já vêm filtrados com os 10 usos.</p><p>Os preços foram anotados entre 18 e 30/12/2026 e mudam todo dia. Use como referência e confira no trade antes de pagar.</p><p>Site de fã, sem ligação com a Grinding Gear Games. Os ícones, os retratos e a arte de abertura são do Path of Exile 2 e pertencem a ela.</p></footer>`;
 
+let atual;
 const show=()=>{
- const f=FARMS.find(x=>'#'+x.id===location.hash);
+ atual=FARMS.findIndex(x=>'#'+x.id===location.hash);
+ const f=FARMS[atual];
  app.className=f?'app':'app home';
  document.title=f?f.nome+' | Farms de PoE 2':'Farms de PoE 2';
- if(!f){main.innerHTML=inicio()+rodape;fagulhas(main.querySelector('canvas'));return}
+ if(!f){main.innerHTML=inicio()+rodape;return}
  document.documentElement.style.setProperty('--farm',f.cor);
  document.documentElement.style.setProperty('--tint',f.tint);
  document.documentElement.style.setProperty('--glow',f.glow);
@@ -406,8 +431,29 @@ ${arvore(f.id)}
 <section class="cols"><div><h2>Como funciona</h2><ol>${f.passos.map(p=>`<li><span>${p}</span></li>`).join('')}</ol></div><div><h2>Dicas</h2><ul class="tips">${f.dicas.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>
 ${rodape}`;
 };
-addEventListener('hashchange',()=>{show();main.focus({preventScroll:true});scrollTo(0,innerWidth>640?0:main.offsetTop)});
+const vai=()=>{show();main.focus({preventScroll:true});scrollTo(0,innerWidth>640?0:main.offsetTop)};
+const raiz=document.documentElement,tablet=i=>main.querySelectorAll('.bancada img')[i],marca=(el,n)=>{if(el)el.style.viewTransitionName=n};
+const mira=el=>{const b=el.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ for(const[k,v]of Object.entries({x:x+'px',y:y+'px',r:r+'px',s:r/178}))raiz.style.setProperty('--'+k,v)};
+let clicado,voa,ultima;
+addEventListener('click',e=>{clicado=e.target.closest('.linha')?.querySelector('img')});
+history.scrollRestoration='manual';
+addEventListener('hashchange',()=>{
+ const de=atual,para=FARMS.findIndex(f=>'#'+f.id===location.hash);
+ if(de===para||parado.matches||!document.startViewTransition)return vai();
+ marca(voa,'');delete raiz.dataset.ir;
+ const lado=de>=0&&para>=0,abre=de<0,anel=document.querySelector('.anel');
+ if(lado)raiz.dataset.ir=para>de?'direita':'esquerda';
+ else{voa=abre?clicado||tablet(para):main.querySelector('header>img');marca(voa,'icone');anel.src=`img/anel-${FARMS[abre?para:de].id}.webp`;if(abre)mira(voa)}
+ const t=ultima=document.startViewTransition(()=>{
+  vai();if(lado)return;
+  voa=abre?main.querySelector('header>img'):tablet(de);marca(voa,'icone');if(!abre)mira(voa);
+  raiz.dataset.ir=abre?'abre':'fecha';
+  return Promise.race([anel.decode().catch(()=>{}),new Promise(r=>setTimeout(r,150))])});
+ t.ready.catch(()=>{});
+ t.finished.finally(()=>{if(t===ultima){marca(voa,'');delete raiz.dataset.ir}})});
 show();
+onload=()=>FARMS.forEach(f=>{new Image().src=`img/anel-${f.id}.webp`});
 }
 </script>
 </body>
