@@ -87,13 +87,13 @@ ol li::before{content:counter(n);font:700 32px/1 Grenze,Georgia,serif;color:var(
 .cols h2{margin-bottom:18px}
 .app.home{display:block}
 .app.home aside{display:none}
-.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden;background:#0d0a08;isolation:isolate}
-.hero .arte{position:absolute;inset:0 auto auto 17%;width:100%;height:90%;object-fit:cover;object-position:50% 30%;z-index:-2;-webkit-mask:linear-gradient(90deg,#0000 0,#000 34%);mask:linear-gradient(90deg,#0000 0,#000 34%)}
+.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden;background:#05070b;isolation:isolate}
+.hero .arte{position:absolute;inset:0 auto auto 17%;width:100%;height:90%;object-fit:cover;object-position:50% 40%;z-index:-2;-webkit-mask:linear-gradient(90deg,#0000 0,#000 34%);mask:linear-gradient(90deg,#0000 0,#000 34%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .titulo{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(20px,6vw,88px) 40px;max-width:760px}
-.titulo h1{font-size:clamp(54px,8.6vw,118px);line-height:.88;color:#f6e6c4;text-shadow:0 3px 0 #2a1709,0 0 46px #ff9a3a55}
+.titulo h1{font-size:clamp(54px,8.6vw,118px);line-height:.88;color:#f4ead6;text-shadow:0 3px 0 #0a0e18,0 0 50px #7fa8ff66}
 .titulo p{margin-top:24px;font-size:20px;max-width:40ch;text-shadow:0 1px 10px #000}
-.bancada{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 clamp(12px,4vw,60px);background:linear-gradient(#0000 0 74px,#6d5c49 74px 77px,#3c332b 77px,#1b1816 100%)}
+.bancada{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 clamp(12px,4vw,60px);background:linear-gradient(#0000 0 74px,#7c8494 74px 77px,#30343d 77px,#1b1816 100%)}
 .bancada a{display:grid;align-content:start;justify-items:center;text-align:center;color:var(--ink);text-decoration:none;padding:0 8px 30px}
 .bancada img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 7px #000b);transition:transform .22s ease-out,filter .22s}
 .bancada a:hover img,.bancada a:focus-visible img{transform:translateY(-14px);filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 24px 9px #0009)}
@@ -277,31 +277,31 @@ atziri:[['communion'],'Atziri’s Communion, que valia uns 185 divines na época
 abyss:[['omenlight','echoes'],'Omens das Abyssal Depths. O Omen of Light valia uns 19 divines em 30/12.','Uns 22 chaos','nos três tablets'],
 mapas:[['mapa'],'Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','A partir de 1 exalt','por mapa']
 };
-const inicio=()=>`<div class="hero"><img class="arte" src="img/mestres.webp" alt="Jado, Doryani e Hilda, os três Atlas Masters"><canvas aria-hidden="true"></canvas>
+const inicio=()=>`<div class="hero"><img class="arte" src="img/capa.webp" alt="Arte oficial do Path of Exile 2: figura encapuzada de olhos azuis erguendo a mão"><canvas aria-hidden="true"></canvas>
 <div class="titulo"><h1>Farms de PoE 2</h1><p>Escolha um farm para ver como ele funciona, qual mestre usar e o que comprar, com a busca do trade já pronta.</p></div>
 <nav class="bancada" aria-label="Escolha um farm">${FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.glow}"><img src="img/${f.ic}.webp" alt=""><b>${f.nome}</b><span>${f.sub}</span></a>`).join('')}</nav></div>
 <section class="comeco"><h2>Quanto custa e o que você caça</h2><p>O valor é o da versão mais barata de cada farm. Dentro da página tem as versões mais caras, para quando você quiser subir de nível.</p>
 ${FARMS.map(f=>{const[ic,t,c,q]=INICIO[f.id];return`<a class="linha" href="#${f.id}" style="--c:${f.tint}"><div class="drop">${ic.map(i=>`<img src="img/${i}.webp" alt="" loading="lazy">`).join('')}</div><div><h3>${f.nome}</h3><p>${t}</p></div><div class="custo"><strong>${c}</strong>${q}</div></a>`}).join('')}</section>`;
 
-// Brasas subindo do fogo. Param quando a página inicial sai da tela.
-const brasas=c=>{
+// Fagulhas azuis subindo. Param quando a página inicial sai da tela.
+const fagulhas=c=>{
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const x=c.getContext('2d'),nova=y=>({x:Math.random(),y,v:.0006+Math.random()*.0014,r:.6+Math.random()*1.7,f:Math.random()*6}),P=Array.from({length:46},()=>nova(Math.random()));
  const q=t=>{
   if(!c.isConnected)return;
   if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
   x.clearRect(0,0,c.width,c.height);x.globalCompositeOperation='lighter';
-  P.forEach((p,i)=>{p.y-=p.v;if(p.y<0)p=P[i]=nova(1);x.globalAlpha=Math.min(1,p.y*1.6)*(.55+.45*Math.sin(t/260+p.f));x.fillStyle='#ff9b3d';x.shadowColor='#ff6a1a';x.shadowBlur=8;x.beginPath();x.arc((p.x+Math.sin(t/1900+p.f)*.012)*c.width,p.y*c.height,p.r,0,7);x.fill()});
+  P.forEach((p,i)=>{p.y-=p.v;if(p.y<0)p=P[i]=nova(1);x.globalAlpha=Math.min(1,p.y*1.6)*(.55+.45*Math.sin(t/260+p.f));x.fillStyle='#c9dcff';x.shadowColor='#6d9bff';x.shadowBlur=8;x.beginPath();x.arc((p.x+Math.sin(t/1900+p.f)*.012)*c.width,p.y*c.height,p.r,0,7);x.fill()});
   requestAnimationFrame(q)};
  requestAnimationFrame(q)};
 
-const rodape=`<footer><p>As buscas são da liga softcore Conquerors of Wraeclast e só mostram compra instantânea. Os tablets raros já vêm filtrados com os 10 usos.</p><p>Os preços foram anotados entre 18 e 30/12/2026 e mudam todo dia. Use como referência e confira no trade antes de pagar.</p><p>Site de fã, sem ligação com a Grinding Gear Games. Os ícones e a arte dos mestres são do Path of Exile 2 e pertencem a ela.</p></footer>`;
+const rodape=`<footer><p>As buscas são da liga softcore Conquerors of Wraeclast e só mostram compra instantânea. Os tablets raros já vêm filtrados com os 10 usos.</p><p>Os preços foram anotados entre 18 e 30/12/2026 e mudam todo dia. Use como referência e confira no trade antes de pagar.</p><p>Site de fã, sem ligação com a Grinding Gear Games. Os ícones, os retratos e a arte de abertura são do Path of Exile 2 e pertencem a ela.</p></footer>`;
 
 const show=()=>{
  const f=FARMS.find(x=>'#'+x.id===location.hash);
  app.className=f?'app':'app home';
  document.title=f?f.nome+' | Farms de PoE 2':'Farms de PoE 2';
- if(!f){main.innerHTML=inicio()+rodape;brasas(main.querySelector('canvas'));return}
+ if(!f){main.innerHTML=inicio()+rodape;fagulhas(main.querySelector('canvas'));return}
  document.documentElement.style.setProperty('--farm',f.cor);
  document.documentElement.style.setProperty('--tint',f.tint);
  document.documentElement.style.setProperty('--glow',f.glow);
