@@ -3,67 +3,114 @@
 <head>
 <meta charset="utf-8">
 <title>Farms de PoE 2</title>
-<meta name="description" content="Guia de farms de Path of Exile 2 em português, com menu lateral: Ritual, Expedition com Remnant extra, Rush de Atziri, Abyss e mapas Tier 15. Cada farm explica como funciona, o que comprar do barato ao caro e traz botões que abrem a busca pronta no trade oficial. Visual escuro de pedra, com ícones reais do jogo e o painel do melhor Atlas Master de cada farm.">
+<meta name="description" content="Diário de farms de Path of Exile 2 em português: Ritual, Expedition, Atziri, Abyss, Breach, XP e mapas Tier 15. Cada farm explica como funciona, o que comprar do barato ao caro, qual mestre usar e quais pontos pegar na árvore do Atlas, com a busca do trade já pronta.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Grenze:wght@600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Caveat:wght@500..700&family=Fredericka+the+Great&display=swap">
+<link rel="preload" as="image" href="img/capa-livro.webp">
 <style>
-:root{--lat:232px;--bg:#1b1816;--side:#131110;--line:#3b342f;--ink:#f2eadf;--dim:#bdb1a4;--bone:#efe3cf;--farm:#8e1f2b;--tint:#f0a3a0}
+:root{--lat:236px;--papel:#dcc89c url(img/papel.webp);--line:#5c40264d;--ink:#24170d;--dim:#4d3824;--farm:#6b1a22;--tint:#5a151c;--mao:Caveat,"Segoe Print",cursive;--rab:"Fredericka the Great",Georgia,serif;--luz:#f6e4bd}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+html{scroll-padding-top:16px;background:#1a0f08}
+body{margin:0;color:var(--ink);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:var(--rab);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h3,.big{font-weight:800;line-height:1.1;margin:0}
 p,ul,ol{margin:0}
 a{color:var(--tint)}
-:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+:focus-visible{outline:3px solid #7a1f12;outline-offset:3px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* A mesa: fundo da capa e da lista */
+.mesa{position:relative;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden}
+.tampo{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 38%,#0000 22%,#000000b8 92%),url(img/mesa.webp) center/cover #1d110a}
+.vela{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 34%,#ffb35a40,#ff8a2a14 42%,#0000 68%);animation:vela 5s ease-in-out infinite;pointer-events:none}
+@keyframes vela{0%,100%{opacity:.8}18%{opacity:1}31%{opacity:.72}47%{opacity:.95}63%{opacity:.68}80%{opacity:1}}
+
+/* Capa: o livro fechado */
+.capa{height:100vh;height:100svh;display:grid;place-items:center}
+.livro{--lw:min(61svh,76vw);display:block;position:relative;width:var(--lw);aspect-ratio:900/1180;transform:rotate(-2.5deg);transform-origin:0 0;perspective:calc(var(--lw)*3.4)}
+.capa .tampo,.livro,.tampa{will-change:transform}
+.livro>*{position:absolute;inset:0}
+.sombra{inset:2% -3% -4% 1%!important;background:#000;border-radius:14px;filter:blur(26px);opacity:.75}
+.bloco{inset:1.2% -2.2% -1.6% 0!important;border-radius:3px 7px 7px 3px;background:repeating-linear-gradient(90deg,#0000 0 2px,#6d522e59 2px 3px),#cdb586;box-shadow:0 0 0 3px #14100d}
+.miolo{background:linear-gradient(90deg,#3a230f99,#3a230f26 5%,#0000 14%),var(--papel);inset:.6% 1% .6% 0!important}
+.tampa{transform-origin:0 50%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.tampa>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:4px 10px 10px 4px}
+.tampa i{transform:rotateY(180deg);background:linear-gradient(270deg,#3a230f99,#3a230f26 5%,#0000 14%),var(--papel)}
+.livro:hover .tampa,.livro:focus-visible .tampa{transform:rotateY(-17deg)}
+.livro:focus-visible{outline-color:var(--luz);outline-offset:14px}
+.coisa{position:absolute;width:108px;height:108px;object-fit:contain;transform:rotate(var(--g));filter:drop-shadow(5px 9px 7px #000d)}
+.bilhete{position:absolute;left:max(4%,calc(50% - 61svh*.5 - 300px));bottom:13%;width:216px;padding:20px 18px 22px;background:var(--papel);color:var(--ink);font:600 27px/1.12 var(--mao);transform:rotate(-6deg);box-shadow:3px 7px 14px #000a;text-decoration:none;text-align:center}
+
+/* Lista: o livro aberto */
+.lista{padding:clamp(14px,3.4svh,40px) 0 26px}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(1260px,95vw);margin:auto;position:relative;filter:drop-shadow(0 18px 26px #000c)}
+.pag{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,38px) clamp(18px,2.8vw,42px) 24px;background:var(--papel);min-height:min(82svh,820px)}
+.esq{border-radius:8px 0 0 8px;background:linear-gradient(270deg,#3a230f9e,#3a230f2e 5%,#0000 15%),var(--papel);box-shadow:-3px 2px 0 #b79d6c,-6px 4px 0 #a48a5b,-9px 6px 0 #14100d}
+.dir{border-radius:0 8px 8px 0;background:linear-gradient(90deg,#3a230f9e,#3a230f2e 5%,#0000 15%),var(--papel);box-shadow:3px 2px 0 #b79d6c,6px 4px 0 #a48a5b,9px 6px 0 #14100d}
+.pag h1{font-size:clamp(38px,4.3vw,58px)}
+.pag>p{font:500 23px/1.15 var(--mao);color:var(--dim);margin:6px 0 10px;max-width:44ch}
+.reg{display:grid;grid-template-columns:clamp(88px,10vw,140px) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:center;color:var(--ink);text-decoration:none;padding:9px 0}
+.reg img{width:100%;height:auto;transition:transform .25s ease-out}
+.reg b{font:400 clamp(27px,2.65vw,36px)/1.05 var(--rab);color:var(--c);display:inline-block;position:relative;-webkit-text-stroke:.5px currentColor}
+.reg b::after{content:"";position:absolute;left:-2%;right:-6%;bottom:-9px;height:11px;background:currentColor;-webkit-mask:var(--risco) center/100% 100%;mask:var(--risco) center/100% 100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .28s ease-out;--risco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7Q40 1 92 5T198 3Q120 6 60 10' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.reg:hover b::after,.reg:focus-visible b::after{transform:none}
+.reg:hover img,.reg:focus-visible img{transform:rotate(-4deg) scale(1.06)}
+.reg span span{display:block;font-size:16.5px;line-height:1.32;margin-top:7px}
+.reg em{display:block;font:700 23px/1.1 var(--mao);color:var(--c);margin-top:4px}
+.lista footer{color:#d9c5a0;max-width:min(1260px,95vw);margin:auto;padding:26px 4px 0;font-size:15.5px}
+
+/* Farm: a folha escrita */
 .app{display:grid;grid-template-columns:var(--lat) minmax(0,1fr);min-height:100vh}
-
-aside{background:var(--side);padding:28px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
-aside h2{font-size:30px;padding:0 12px 16px}
-#menu{display:grid;gap:4px}
-#menu a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.25}
-#menu a:hover{background:#26211e}
-#menu a[aria-current]{background:var(--c)}
-#menu img{width:36px;height:36px;object-fit:contain;display:block}
-#menu b{display:block;font-weight:600}
-#menu small{font-size:14px;color:var(--dim)}
-#menu a[aria-current] small{color:#fff}
-
-header{background:var(--farm);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);align-items:center;overflow:hidden;padding-left:clamp(18px,4vw,52px)}
-header>div{padding:clamp(28px,4vw,52px) 0;align-self:center}
-h1{font-size:clamp(36px,5.2vw,52px)}
-header p{margin-top:14px;max-width:52ch;font-size:18px}
-header>img{width:min(168px,82%);justify-self:center;filter:drop-shadow(0 0 26px var(--glow))}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#25201d}
-.facts div{padding:18px clamp(14px,2.4vw,28px);border-left:1px solid var(--line)}
-.facts div:first-child{border:0;padding-left:clamp(18px,4vw,52px)}
-.facts .big{font-size:27px;font-weight:700;display:block}
-.facts span{color:var(--dim);font-size:15px;line-height:1.35;display:block;margin-top:5px}
-
+.app.solta{display:block}
+.app.solta aside{display:none}
+main{outline:0}
+aside{background:linear-gradient(270deg,#2c190aa8,#3a230f33 16px,#0000 52px),#3a230f1c;background-color:#c9b283;background-image:linear-gradient(270deg,#2c190ab8,#3a230f3d 16px,#0000 52px),url(img/papel.webp);padding:24px 26px 20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside h2{font-size:36px;padding:0 8px 12px}
+#menu{display:grid;gap:2px}
+#menu a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:center;min-height:58px;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;line-height:1.15}
+#menu a:hover{background:#5c402626}
+#menu a[aria-current]{background:color-mix(in srgb,var(--c) 26%,#0000);box-shadow:inset 0 0 0 1.5px var(--c)}
+#menu img{width:44px;height:44px;object-fit:contain;display:block}
+#menu b{display:block;font-weight:700}
+#menu small{font:500 18px/1 var(--mao);color:var(--dim)}
+.farm{background:linear-gradient(90deg,#2c190aa8,#3a230f30 18px,#0000 64px),var(--papel);min-height:100vh;padding-bottom:1px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,27%);align-items:center;margin:0 clamp(18px,4vw,52px);max-width:1016px;border-bottom:3px double #5c402699}
+header>div{padding:clamp(26px,3.6vw,46px) 0 14px}
+header h1{font-size:clamp(44px,6.6vw,82px);color:var(--tint)}
+header p{margin:0 0 clamp(20px,3vw,34px);max-width:54ch;font-size:20px}
+header h1{-webkit-text-stroke:.7px currentColor}
+header>img{grid-area:1/2/3/3;width:min(236px,96%);justify-self:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 clamp(18px,4vw,52px);max-width:1016px;border-bottom:1px solid var(--line)}
+.facts div{padding:18px clamp(12px,2vw,24px);border-left:1px solid var(--line)}
+.facts div:first-child{border:0;padding-left:0}
+.facts .big{font:700 33px/1 var(--mao);color:var(--tint);display:block}
+.facts span{color:var(--dim);font-size:16.5px;line-height:1.35;display:block;margin-top:5px}
 section{padding:clamp(28px,3.6vw,46px) clamp(18px,4vw,52px) 0;max-width:1120px}
-h2{font-size:32px}
-section>h2{margin-bottom:18px}
-h3{font-size:22px;color:var(--tint)}
+h2{font-size:clamp(32px,3.6vw,42px)}
+section>h2{margin-bottom:16px}
+h3{font-size:23px;color:var(--tint)}
 .tier{padding:18px 0 6px;border-top:1px solid var(--line)}
-.tier>p{color:var(--dim);margin-top:4px;max-width:66ch}
-.item{display:grid;grid-template-columns:56px 58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:12px 0;padding:14px 16px;background:#292421;border-radius:10px;position:relative}
-.item:hover{background:#342d29}
-.item img{width:52px;height:52px;object-fit:contain}
-.item .q{font:700 24px/1 Grenze,Georgia,serif}
-.item .p{color:var(--tint)}
-.item b{font-weight:600;display:block;line-height:1.3}
-.item span{color:var(--dim);font-size:15px;line-height:1.4;display:block;margin-top:2px}
-.acoes{display:grid;gap:8px;min-width:138px}
-.acoes a,.acoes button{font:600 17px/1.2 Barlow,system-ui,sans-serif;border-radius:7px;min-height:44px;padding:0 16px;display:grid;place-items:center;white-space:nowrap}
-.acoes a{background:var(--bone);color:#1b1816;text-decoration:none}
-.acoes a::after{content:"";position:absolute;inset:0;border-radius:10px}
-.item:hover a{background:#fff}
-.acoes button{position:relative;z-index:1;background:none;border:1px solid #7d7060;color:var(--ink);cursor:pointer}
-.acoes button:hover{border-color:var(--bone);background:#453c36}
+.tier>p{color:var(--dim);margin-top:4px;max-width:68ch}
+.item{display:grid;grid-template-columns:52px 58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:12px 0;padding:13px 16px;background:#fff2d066;border:1px solid #5c402666;border-radius:4px 10px 5px 9px;position:relative}
+.item:hover{background:#fff6dfa6}
+.item img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 2px #0006)}
+.item .q{font:700 31px/1 var(--mao)}
+.item .p{color:var(--tint);font-weight:700}
+.item b{font-weight:700;display:block;line-height:1.3}
+.item span{color:var(--dim);font-size:16.5px;line-height:1.36;display:block;margin-top:2px}
+.acoes{display:grid;gap:8px;min-width:142px}
+.acoes a,.acoes button{font:700 17.5px/1.2 Alegreya,Georgia,serif;border-radius:5px;min-height:44px;padding:0 16px;display:grid;place-items:center;white-space:nowrap}
+.acoes a{background:#2a190d;color:#f7e8c6;text-decoration:none}
+.acoes a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.item:hover .acoes a{background:var(--tint)}
+.acoes button{position:relative;z-index:1;background:none;border:1.5px solid #6b4d30;color:var(--ink);cursor:pointer}
+.acoes button:hover{background:#5c402626}
 .acoes .ok{border-color:var(--tint);color:var(--tint)}
-.lead{max-width:68ch;margin-bottom:22px}
+.lead{max-width:70ch;margin-bottom:22px}
 .mestre{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(22px,3.4vw,44px);align-items:start}
-.painel{background:#12100e;border:2px solid #6b5a41;border-radius:6px;box-shadow:inset 0 0 0 3px #12100e,inset 0 0 0 4px #463a2b,0 12px 30px #0007;padding:8px}
-.painel h3{color:#dccba6;text-align:center;font-size:27px;padding:10px 0 2px}
+.painel{background:#12100e;border:2px solid #6b5a41;border-radius:6px;box-shadow:inset 0 0 0 3px #12100e,inset 0 0 0 4px #463a2b,0 8px 18px #2c190a8c;padding:8px}
+.painel h3{color:#dccba6;text-align:center;font-size:26px;padding:10px 0 4px}
 .painel .pts{text-align:center;color:#b9aa8d;font-size:16px;padding-bottom:10px;border-bottom:1px solid #463a2b}
 .painel .in{display:grid;grid-template-columns:36% minmax(0,1fr)}
 .painel .foto{background:center 20%/cover;border-right:1px solid #463a2b}
@@ -76,125 +123,91 @@ h3{font-size:22px;color:var(--tint)}
 .por li:first-child{border:0;padding-top:0}
 .por .no{width:50px;height:50px}
 .por .no.on::after{box-shadow:inset 0 0 0 2px #2a2118,inset 0 0 0 3px #c79a4b}
-.por b{font-weight:600;display:block}
-.por small{display:block;font-size:15px;color:var(--dim);line-height:1.4;margin:1px 0 4px}
-.peso{font:700 23px/1.2 Grenze,Georgia,serif;color:var(--tint);margin:-8px 0 8px}
-.arv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 44px}
-.arv li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.arv img{border-radius:50%;box-shadow:0 0 0 2px #2a2118,0 0 0 4px #c79a4b}
-.arv b{display:block;font-weight:600}
-.arv strong{display:block;font-weight:600;color:var(--tint);line-height:1.35;margin-bottom:3px}
-.obs{margin-top:22px;max-width:72ch}
+.por b{font-weight:700;display:block}
+.por small{display:block;font-size:16px;color:var(--dim);line-height:1.36;margin:1px 0 4px}
+.peso{font:700 29px/1.1 var(--mao);color:var(--tint);margin:-8px 0 8px}
+.atlas{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(20px,2.6vw,34px);align-items:start}
+.atlas figure{margin:0}
+.atlas figure+figure{margin-top:22px}
+.atlas figure a{display:block;border:8px solid #efe0ba;box-shadow:0 1px 0 1px #5c402659,0 9px 18px #2c190a80;background:#15110e}
+.atlas figure img{display:block;width:100%;height:auto}
+.atlas figcaption{font:500 21px/1.15 var(--mao);color:var(--dim);margin-top:10px}
+.atlas figcaption b{color:var(--ink)}
+.arv{list-style:none;padding:0}
+.atlas figure+.arv{margin-top:18px}
+.arv li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.arv li:first-child{border:0}
+.arv i{position:relative;display:block;height:56px}
+.arv i[data-n]::after{content:attr(data-n);position:absolute;right:-9px;top:-7px;min-width:25px;height:25px;border-radius:13px;background:#120e0b;color:#fff;box-shadow:0 0 0 2px var(--glow);font:800 15px/25px Alegreya,Georgia,serif;text-align:center}
+.arv img{border-radius:50%;box-shadow:0 0 0 2px #2a2118,0 0 0 4px #c79a4b;display:block}
+.arv b{display:block;font-weight:700}
+.arv strong{display:block;font-weight:700;color:var(--tint);line-height:1.3;margin-bottom:2px}
+.obs{margin-top:22px;max-width:74ch}
 .obs+.obs{margin-top:10px;color:var(--dim)}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cols h2{margin-bottom:18px}
 ol{list-style:none;padding:0;counter-reset:n}
-ol li{counter-increment:n;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 10px;padding-bottom:18px}
-ol li::before{content:counter(n);font:700 32px/1 Grenze,Georgia,serif;color:var(--tint)}
+ol li{counter-increment:n;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 10px;padding-bottom:16px}
+ol li::before{content:counter(n);font:700 40px/.8 var(--mao);color:var(--tint)}
 .tips{list-style:none;padding:0}
 .tips li{padding:12px 0;border-top:1px solid var(--line)}
 .tips li:first-child{border:0;padding-top:0}
-.cols h2{margin-bottom:18px}
-.app.home{display:block}
-.app.home aside{display:none}
-.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden;background:#05070b;isolation:isolate}
-.hero .arte{position:absolute;inset:0 auto auto 17%;width:100%;height:90%;object-fit:cover;object-position:50% 40%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0 auto auto 17%;width:100%;height:90%;z-index:-1;background:linear-gradient(90deg,#05070b 0,#05070b00 34%)}
-.fagulhas{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.fagulhas i{position:absolute;bottom:0;width:var(--t);height:var(--t);background:radial-gradient(closest-side,#eef4ff,#c9dcff 16%,#6d9bff66 30%,#6d9bff00);animation:sobe var(--d) linear var(--a) infinite}
-@keyframes sobe{0%{transform:none;opacity:0}12%{opacity:1}30%{opacity:.35}45%{opacity:1}62%{opacity:.3}75%{opacity:.8}100%{transform:translate(var(--v),-96svh);opacity:0}}
-.titulo{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(20px,6vw,88px) 40px;max-width:760px}
-.titulo h1{font-size:clamp(54px,8.6vw,118px);line-height:.88;color:#f4ead6;text-shadow:0 3px 0 #0a0e18,0 0 50px #7fa8ff66}
-.titulo p{margin-top:24px;font-size:20px;max-width:40ch;text-shadow:0 1px 10px #000}
-.bancada{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0 clamp(12px,4vw,60px);background:linear-gradient(#0000 0 74px,#7c8494 74px 77px,#30343d 77px,#1b1816 100%)}
-.bancada a{display:grid;align-content:start;justify-items:center;text-align:center;color:var(--ink);text-decoration:none;padding:0 4px 30px}
-.bancada img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 7px #000b);transition:transform .22s ease-out}
-.bancada a{position:relative}
-.bancada a::before{content:"";position:absolute;top:-42px;left:50%;width:200px;height:200px;margin-left:-100px;background:radial-gradient(closest-side,var(--c),#0000);opacity:0;transition:opacity .22s}
-.bancada a>*{position:relative}
-.bancada a:hover::before,.bancada a:focus-visible::before{opacity:.5}
-.bancada a:hover img,.bancada a:focus-visible img{transform:translateY(-14px)}
-.bancada b{font:700 clamp(20px,1.88vw,27px)/1.1 Grenze,Georgia,serif;margin-top:12px}
-.bancada span{color:var(--dim);font-size:16px;line-height:1.35;margin-top:3px}
-.bancada a:hover b,.bancada a:focus-visible b{color:var(--c)}
-.comeco{margin:0 auto;padding-top:clamp(44px,6vw,80px)}
-.comeco h2{font-size:clamp(34px,4vw,46px);margin-bottom:10px}
-.comeco>p{color:var(--dim);max-width:62ch;margin-bottom:26px}
-.linha{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,230px);gap:8px 30px;align-items:center;padding:20px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.linha .drop{display:flex;justify-content:center;gap:6px;height:74px}
-.linha .drop img{height:74px;max-width:100%;min-width:0;object-fit:contain}
-.linha h3{color:var(--c);font-size:27px}
-.linha:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.linha p{margin-top:4px;max-width:54ch}
-.linha .custo{color:var(--dim);font-size:16px;line-height:1.35}
-.linha .custo strong{display:block;font:700 23px/1.15 Grenze,Georgia,serif;color:var(--bone)}
-.home footer{margin:0 auto}
-footer{padding:clamp(28px,4vw,48px) clamp(18px,4vw,52px) 44px;color:var(--dim);font-size:15px;max-width:1120px}
+footer{padding:clamp(28px,4vw,48px) clamp(18px,4vw,52px) 44px;color:var(--dim);font-size:16px;max-width:1120px}
 footer p+p{margin-top:8px}
 
-@media(max-width:900px){.hero .arte,.hero::before{inset:0 0 auto;height:76%}.hero::before{background:linear-gradient(#05070b00 48%,#05070b)}.titulo{justify-content:flex-end;padding-bottom:34px}:root{--lat:196px}aside{padding-inline:8px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}#menu a{padding:8px;gap:9px}header{grid-template-columns:minmax(0,1fr) 30%}.mestre{grid-template-columns:minmax(0,1fr)}.painel{max-width:480px}}
+/* Palco: camada das animações, por cima de tudo */
+#palco{position:fixed;inset:0;overflow:hidden;z-index:9;pointer-events:none}
+#palco:empty{display:none}
+#palco>*,#palco>div:not(.mesa,.folha,.cai)>*{position:absolute}
+.folha{perspective:2600px;perspective-origin:30% 45%}
+.tira{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0 -1px 0 0;overflow:hidden;backface-visibility:hidden;background:var(--papel)}
+.face>:first-child{position:absolute;margin:0}
+.face.v{transform:rotateY(180deg)}
+.face u{position:absolute;inset:0;background:#1c0f05;opacity:0}
+.cai{background:linear-gradient(90deg,#1c0f05b0,#1c0f0540 38%,#1c0f0500 82%)}
+
+@media(max-width:1080px){.mestre,.atlas{grid-template-columns:minmax(0,1fr)}.painel{max-width:480px}.atlas>div:last-child{max-width:440px}}
+@media(max-width:900px){:root{--lat:204px}aside{padding:18px 20px 18px 6px}#menu a{grid-template-columns:38px minmax(0,1fr);gap:7px;padding:4px 6px}#menu img{width:38px;height:38px}.cols{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:36px 52px minmax(0,1fr)}.acoes{grid-column:1/-1;margin-top:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.reg{grid-template-columns:78px minmax(0,1fr)}.bilhete{left:3%;bottom:4%;width:190px;font-size:24px;padding:14px}}
 @media(max-width:640px){
 .app{display:block}
-aside{position:static;height:auto;padding:16px 14px}
-aside h2{padding:0 4px 10px}
-#menu{grid-template-columns:repeat(2,minmax(0,1fr))}
-#menu a{background:#211d1a;min-height:52px}
+aside{position:static;height:auto;padding:18px 14px 20px;background-image:linear-gradient(0deg,#2c190a8c,#0000 26px),url(img/papel.webp)}
+#menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
 #menu small{display:none}
-header{grid-template-columns:minmax(0,1fr) 28%}
+#menu a{min-height:50px}
+.farm{background:var(--papel)}
+.spread{grid-template-columns:minmax(0,1fr);width:calc(100vw - 20px)}
+.pag{min-height:0;padding:22px 18px 8px}
+.esq{background:var(--papel);border-radius:8px 8px 0 0;box-shadow:none}
+.dir{background:var(--papel);border-radius:0 0 8px 8px;padding-top:0;padding-bottom:20px;box-shadow:0 4px 0 #a48a5b,0 7px 0 #14100d}
+.pag h1{font-size:44px}
+.reg{grid-template-columns:88px minmax(0,1fr);padding:11px 0}
+.livro{--lw:min(58svh,80vw)}
+.bilhete{left:50%;bottom:3.4%;margin-left:-112px;width:224px;padding:11px;transform:rotate(-2deg)}
+.coisa:nth-of-type(n+3){display:none}
+header{grid-template-columns:minmax(0,1fr) 116px;gap:10px}
+header>img{grid-area:auto}
+header p{grid-column:1/-1}
+.pag{display:block}
+header h1{font-size:43px}
 .facts{grid-template-columns:minmax(0,1fr)}
-.facts div,.facts div:first-child{border:0;border-top:1px solid var(--line);padding:12px 18px}
-.item{grid-template-columns:52px minmax(0,1fr)}
-.item .q{grid-column:1/-1;font-size:21px;color:var(--tint)}
+.facts div,.facts div:first-child{border:0;border-top:1px solid var(--line);padding:14px 0}
+.facts div:first-child{border:0}
+.painel .in{grid-template-columns:30% minmax(0,1fr)}
 .nos{gap:9px;padding:11px}
-.acoes{grid-column:1/-1;margin-top:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.hero{min-height:0}
-.hero .arte,.hero::before{inset:0;height:400px}
-.hero::before{background:linear-gradient(#05070b00 45%,#05070b)}
-.titulo{padding:270px 20px 26px}
-.titulo p{margin-top:14px;font-size:18px}
-.bancada{grid-template-columns:minmax(0,1fr);padding:0;background:#1b1816}
-.bancada a{grid-template-columns:72px minmax(0,1fr);gap:0 16px;justify-items:start;align-items:center;text-align:left;padding:12px 20px;border-top:1px solid var(--line)}
-.bancada img{width:72px;height:72px;grid-row:1/3}
-.bancada b{align-self:end;margin:0}
-.bancada span{align-self:start}
-.bancada a::before{display:none}
-.bancada a:hover img,.bancada a:focus-visible img{transform:none}
-.linha{grid-template-columns:96px minmax(0,1fr)}
-.linha .drop{flex-direction:column;justify-content:center;height:auto}
-.linha .drop img{height:auto;width:100%;max-height:72px}
-.linha .custo{grid-column:2}
+.item .q{grid-column:1/-1;font-size:28px;color:var(--tint)}
+.item{grid-template-columns:52px minmax(0,1fr)}
 }
-/* Capa <-> farm: portal que abre no ícone clicado. Farm <-> farm: a página desliza por baixo do menu. */
-.anel{display:none;position:fixed;left:calc(var(--x) - 200px);top:calc(var(--y) - 200px);width:400px;height:400px;pointer-events:none;view-transition-name:anel}
-[data-ir=abre] .anel,[data-ir=fecha] .anel{display:block}
-::view-transition{background:#05070b}
-::view-transition-group(*){animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-[data-ir=abre]::view-transition-new(root){animation:portal .65s cubic-bezier(.5,.1,.3,1) both}
-[data-ir=abre]::view-transition-old(root){animation:mergulha .65s cubic-bezier(.5,.1,.3,1) both;transform-origin:var(--x) var(--y)}
-[data-ir=abre]::view-transition-new(anel){animation:anel .65s cubic-bezier(.5,.1,.3,1) both}
-[data-ir=fecha]::view-transition-old(root){z-index:1;animation:portal .6s cubic-bezier(.6,0,.4,1) reverse both}
-[data-ir=fecha]::view-transition-new(root){animation:mergulha .6s cubic-bezier(.6,0,.4,1) reverse both;transform-origin:var(--x) var(--y)}
-[data-ir=fecha]::view-transition-new(anel){animation:anel .6s cubic-bezier(.6,0,.4,1) reverse both}
-[data-ir=direita]::view-transition-old(root){animation:sai .45s cubic-bezier(.3,.7,.2,1) both;--p:-1}
-[data-ir=direita]::view-transition-new(root){animation:entra .45s cubic-bezier(.3,.7,.2,1) both;--p:1}
-[data-ir=esquerda]::view-transition-old(root){animation:sai .45s cubic-bezier(.3,.7,.2,1) both;--p:1}
-[data-ir=esquerda]::view-transition-new(root){animation:entra .45s cubic-bezier(.3,.7,.2,1) both;--p:-1}
-@media(min-width:641px){[data-ir=direita] aside,[data-ir=esquerda] aside{view-transition-name:lateral}
-[data-ir=direita]::view-transition-new(root){clip-path:inset(0 0 0 var(--lat))}}
-@keyframes portal{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
-@keyframes mergulha{to{transform:scale(1.25);opacity:.35}}
-@keyframes anel{from{transform:scale(0)}to{transform:scale(var(--s))}}
-@keyframes sai{to{transform:translateX(calc(var(--p)*35%));opacity:.25}}
-@keyframes entra{from{transform:translateX(calc(var(--p)*100%))}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.fagulhas{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 <aside><h2>Farms</h2><nav id="menu" aria-label="Farms"></nav></aside>
-<main id="farm" tabindex="-1" style="outline:0"></main>
+<main id="farm" tabindex="-1"></main>
 </div>
-<img class="anel" alt="">
+<div id="palco" aria-hidden="true" inert></div>
 <script>
 {
 // Nós na ordem em que aparecem no painel do jogo. O número é o do arquivo do ícone.
@@ -450,9 +463,10 @@ mapas:{peso:'Influencia bastante',intro:'Em mapa normal, o loot vem de monstro m
 };
 
 const REGEX={"ritual":{"Freedom of Faith":"\"Freedom of Faith\"","Chance de omen 50%+":"\"([5-9]\\d)(\\(|%).*to be Omens\"","Tributo, reroll barato ou defer barato":"\"^Rerolling|^Deferring\" \"^Rerolling|Sacrificed\" \"^Deferring|Sacrificed\"","+3 rerolls":"\"rerolling Favours 3\"","Omen 50%+ com reroll 26%+ mais barato":"\"([5-9]\\d)(\\(|%).*to be Omens\" \"^Rerolling.*(2[6-9]|[3-9]\\d)(\\(|%)\"","+3 rerolls com reroll mais barato":"\"rerolling Favours 3\" \"^Rerolling\"","+3 rerolls com omen 35%+":"\"rerolling Favours 3\" \"to be Omens\"","Omen 50%+ com mais tributo":"\"([5-9]\\d)(\\(|%).*to be Omens\" \"Sacrificed\"","+1 ou +2 rerolls":"\"rerolling Favours (1|2|an)\""},"expedition":{"Só o Remnant extra":"\"additional Verisium Remnant\"","Remnant extra e mais 1 mod bom":"\"additional Verisium Remnant\" \"^Monsters have|increased Monster Rarity|Expedition Monster Rarity|number of Rare|random Modifier\"","Remnant extra e mais 2 mods bons":"\"l Verisium R\" \"tems f|d monst|n monst|of rar|m modi\" \"ectiv|d monst|n monst|of rar|m modi\" \"ectiv|tems f|n monst|of rar|m modi\" \"ectiv|tems f|d monst|of rar|m modi\" \"ectiv|tems f|d monst|n monst|m modi\" \"ectiv|tems f|d monst|n monst|of rar\"","Remnant extra e as 2 raridades de monstro":"\"additional Verisium Remnant\" \"increased Monster Rarity\" \"Expedition Monster Rarity\""},"atziri":{"Temple Tablet com qualquer mod":"\"Temple Tablet\"","Cristal extra 9%+":"\"(9|[1-9]\\d)(\\(|%).*additional Crystal\"","Cristal extra com qualquer valor":"\"additional Crystal\""},"abyss":{"Abyss Tablet com qualquer mod":"\"Abyss Tablet\"","Delirium Tablet com qualquer mod":"\"Delirium Tablet\"","Chance de Abyssal Depths":"\"Abyssal Depths\"","Depths e mais 1 mod bom":"\"Abyssal Depths\" \"^Monsters have|Items found|Monster Rarity|number of Rare|closed Pit|have Rewards|Desecrated Currency|spawned from|random Modifier\"","Depths e mais 2 mods bons":"\"l Depths\" \"eness$|tems f|ster r|ber of\" \"pit,| rew|curr|m modi|awned|tems f|ster r|ber of\" \"pit,| rew|curr|m modi|awned|eness$|ster r|ber of\" \"pit,| rew|curr|m modi|awned|eness$|tems f|ber of\" \"pit,| rew|curr|m modi|awned|eness$|tems f|ster r\"","Unforeseen Consequences":"\"Unforeseen Consequences\"","Efetividade por fenda fechada":"\"closed Pit\""},"womb":{"Hiveblood 50%+":"\"([5-9]\\d)(\\(|%).*of Hiveblood\"","Wombgifts com qualquer valor":"\"Quantity of Wombgifts\"","2 raros extras":"\"spawn 2.*Stabilised\"","Hiveblood 50%+ e Wombgifts 40%+":"\"([5-9]\\d)(\\(|%).*of Hiveblood\" \"([4-9]\\d)(\\(|%).*of Wombgifts\"","Wombgifts 50%+":"\"([5-9]\\d)(\\(|%).*of Wombgifts\"","Hiveblood 50%+ e Wombgifts 50%+":"\"([5-9]\\d)(\\(|%).*of Hiveblood\" \"([5-9]\\d)(\\(|%).*of Wombgifts\"","2 raros e Wombgifts 40%+":"\"spawn 2.*Stabilised\" \"([4-9]\\d)(\\(|%).*of Wombgifts\""},"raros":{"Wraeclast Besieged com 4 ou 5 raros":"\"Wraeclast Besieged\" \"spawn [45].*Stabilised\"","2 raros extras":"\"spawn 2.*Stabilised\"","Wraeclast Besieged com 5 raros":"\"Wraeclast Besieged\" \"spawn 5.*Stabilised\"","2 raros e efetividade dos raros de Breach":"\"spawn 2.*Stabilised\" \"of Rare Breach\"","2 raros, efetividade dos raros e efetividade geral":"\"spawn 2.*Stabilised\" \"of Rare Breach\" \"^Monsters have\"","2 raros, efetividade dos raros e raridade de item":"\"spawn 2.*Stabilised\" \"of Rare Breach\" \"of Items found\""},"xp":{"Irradiated Tablet com XP":"\"Irradiated Tablet\" \"Experience gain\"","Breach, Abyss ou Delirium com XP":"\"(Breach|Abyss|Delirium) Tablet\" \"Experience gain\"","Irradiated Tablet com XP e shrine":"\"Irradiated Tablet\" \"Experience gain\" \"additional Shrine\"","Breach, Abyss ou Delirium com XP e shrine":"\"(Breach|Abyss|Delirium) Tablet\" \"Experience gain\" \"additional Shrine\"","Irradiated Tablet com os 3 mods":"\"Irradiated Tablet\" \"Experience gain\" \"additional Shrine\" \"^Monsters have|Pack Size in Map\"","Breach, Abyss ou Delirium com os 3 mods":"\"(Breach|Abyss|Delirium) Tablet\" \"Experience gain\" \"additional Shrine\" \"^Monsters have|Pack Size in Map\"","Overseer Tablet com XP e 2 shrines":"\"Overseer Tablet\" \"Experience gain\" \"contains? 2.*Shrine\""}};
+const ARVFOTO={"ritual":[["arv-ritual-ritual",1300,1046,"Árvore de Ritual",14,[1,2,3,4,5]],["arv-ritual-main",900,2066,"Árvore principal",12,[6]]],"expedition":[["arv-expedition-expedition",1300,1203,"Árvore de Expedition",12,[1,2,3,4]],["arv-expedition-main",900,2066,"Árvore principal",12,[5,6,7]]],"atziri":[["arv-atziri-incursion",1300,953,"Árvore do templo",10,[1,2,3]]],"abyss":[["arv-abyss-abyss",1300,1178,"Árvore de Abyss",12,[1,2,3]],["arv-abyss-main",900,2066,"Árvore principal",11,[4,5,6,7]]],"womb":[["arv-womb-breach",1300,1237,"Árvore de Breach",10,[1,2,3,4,6]],["arv-womb-main",900,2066,"Árvore principal",12,[7]]],"raros":[["arv-raros-breach",1300,1237,"Árvore de Breach",6,[1,2]],["arv-raros-main",900,2066,"Árvore principal",15,[3,4,5,6,7,8,9,10]]],"xp":[["arv-xp-breach",1300,1237,"Árvore de Breach",6,[9]],["arv-xp-abyss",1300,1178,"Árvore de Abyss",4,[10]],["arv-xp-main",900,2066,"Árvore principal",16,[1,2,3,4,5,6,7,8]]],"mapas":[["arv-mapas-main",900,2066,"Árvore principal",15,[1,2,3,4,5,6]]]};
 
-const menu=document.getElementById('menu'),main=document.getElementById('farm'),app=document.getElementById('app');
-menu.innerHTML=`<a href="#inicio" style="--c:#5a4632"><img src="img/divine.webp" alt="" width="36" height="36"><span><b>Início</b><small>Todos os farms</small></span></a>`+FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.cor}"><img src="img/${f.ic}.webp" alt="" width="36" height="36"><span><b>${f.nome}</b><small>${f.sub}</small></span></a>`).join('');
+const [menu,main,app]=['menu','farm','app'].map(i=>document.getElementById(i)),aside=menu.parentElement;
+menu.innerHTML=`<a href="#farms" style="--c:#5a4632"><img src="img/divine.webp" alt="" width="44" height="44"><span><b>Todos os farms</b><small>Voltar para a lista</small></span></a>`+FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.cor}"><img src="img/tinta-${f.id}.webp" alt="" width="44" height="44"><span><b>${f.nome}</b><small>${f.sub}</small></span></a>`).join('');
 
 const item=([q,n,d,p,u,ic],r)=>`<div class="item"><div class="q">${q}</div><img src="img/${ic}.webp" alt="" loading="lazy" width="52" height="52"><div><b>${n}</b>${d?`<span>${d}</span>`:''}${p?`<span class="p">Preço: ${p}</span>`:''}</div><div class="acoes"><a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="Abrir no trade: ${n}">Abrir no trade</a>${r?`<button type="button" data-r="${r.replace(/"/g,'&quot;')}" aria-label="Copiar regex: ${n}">Copiar regex</button>`:''}</div></div>`;
 
@@ -462,79 +476,128 @@ const mestre=({q,on,intro,por,alt})=>{const m=MESTRES[q];return`<section><h2>Mel
 <ul class="por">${on.map(i=>`<li>${no(q,i,true)}<div><b>${m.nos[i][0]}</b><small>${m.nos[i][1]}</small>${por[i]}</div></li>`).join('')}</ul></div>
 <p class="obs">${alt}</p><p class="obs">${m.abre} Você pode trocar de mestre e de pontos entre um mapa e outro, então teste à vontade.</p></section>`};
 
-const arvore=id=>{const a=ARVORE[id];return`<section><h2>Árvore do Atlas</h2><p class="peso">${a.peso}</p><p class="lead">${a.intro}</p>
-<ul class="arv">${a.nos.map(([i,n,o,d])=>`<li><img src="img/at-${i}.webp" alt="" loading="lazy" width="56" height="56"><div><b>${n}</b><strong>${o}</strong><span>${d}</span></div></li>`).join('')}</ul>
+// Imagens geradas com os dados do jogo: [arquivo, largura, altura, nome, pontos do caminho, números marcados]
+const arvore=id=>{const a=ARVORE[id],fotos=ARVFOTO[id],num=new Set(fotos.flatMap(f=>f[5])),geral=fotos.find(f=>f[0].endsWith('-main'));
+ const foto=([arq,w,h,nome,pts,ns])=>`<figure><a href="img/${arq}.webp" target="_blank"><img src="img/${arq}.webp" width="${w}" height="${h}" loading="lazy" alt="${nome} com os pontos marcados: ${ns.map(n=>n+', '+a.nos[n-1][1]).join('; ')}"></a><figcaption><b>${nome}.</b> O caminho aceso é o mais curto até os números e passa por ${pts} pontos. Clique para ampliar.</figcaption></figure>`;
+ const lista=`<ul class="arv">${a.nos.map(([i,n,o,d],k)=>`<li><i${num.has(k+1)?` data-n="${k+1}"`:''}><img src="img/at-${i}.webp" alt="" loading="lazy" width="56" height="56"></i><div><b>${n}</b><strong>${o}</strong><span>${d}</span></div></li>`).join('')}</ul>`;
+ return`<section><h2>Árvore do Atlas</h2><p class="peso">${a.peso}</p><p class="lead">${a.intro}</p>
+<div class="atlas"><div>${fotos.filter(f=>f!==geral).map(foto).join('')}${geral?lista:''}</div><div>${geral?foto(geral):lista}</div></div>
 <p class="obs">A árvore principal tem 75 pontos e com o tempo você pega todos. O que muda de um farm para outro são as opções dentro dos pontos, e dá para trocar quando quiser. Se ainda está montando a sua, vá primeiro nos três pontos que começam com Eons.</p></section>`};
 
-// Página inicial: [ícones do que dropa, o que se caça, custo de começar, de quê]
+// Lista: [o que se caça, custo de começar, de quê]
 const INICIO={
-ritual:[['mageblood','headhunter'],'Omens caros e, com sorte, uma Mageblood ou um Headhunter.','13 a 32 chaos','nos três tablets'],
-expedition:[['verisium'],'Mais Verisium Remnants no mapa, com monstro mais forte e loot melhor. Um teste deu 38 divines de lucro em 10 mapas.','3 a 4 divines','nos tablets'],
-atziri:[['communion'],'Atziri’s Communion, que valia uns 185 divines na época da pesquisa.','Poucos exalts','nos três tablets'],
-abyss:[['omenlight','echoes'],'Omens das Abyssal Depths. O Omen of Light valia uns 19 divines em 30/12.','Uns 22 chaos','nos três tablets'],
-womb:[['reaver'],'Catalysts, feitos com os Wombgifts na Genesis Tree. Vendem rápido e em quantidade.','5 a 8 chaos','nos três tablets'],
-raros:[['divine','annul'],'Mais de dez raros de uma vez no fim de cada Breach, dropando currency no chão.','4 a 14 chaos','nos três tablets'],
-xp:[['at-ShrinesNode'],'Level, até o 100. Mapa T16, tablets de experiência e o Enlightening Shrine.','3 a 9 chaos','nos três tablets'],
-mapas:[['mapa'],'Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','A partir de 1 exalt','por mapa']
+ritual:['Omens caros e, com sorte, uma Mageblood ou um Headhunter.','13 a 32 chaos','nos três tablets'],
+expedition:['Mais Verisium Remnants no mapa, com monstro mais forte e loot melhor. Um teste deu 38 divines de lucro em 10 mapas.','3 a 4 divines','nos tablets'],
+atziri:['Atziri’s Communion, que valia uns 185 divines na época da pesquisa.','Poucos exalts','nos três tablets'],
+abyss:['Omens das Abyssal Depths. O Omen of Light valia uns 19 divines em 30/12.','Uns 22 chaos','nos três tablets'],
+womb:['Catalysts, feitos com os Wombgifts na Genesis Tree. Vendem rápido e em quantidade.','5 a 8 chaos','nos três tablets'],
+raros:['Mais de dez raros de uma vez no fim de cada Breach, dropando currency no chão.','4 a 14 chaos','nos três tablets'],
+xp:['Level, até o 100. Mapa T16, tablets de experiência e o Enlightening Shrine.','3 a 9 chaos','nos três tablets'],
+mapas:['Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','A partir de 1 exalt','por mapa']
 };
-const inicio=()=>`<div class="hero"><img class="arte" src="img/capa.webp" alt="Arte oficial do Path of Exile 2: figura encapuzada de olhos azuis erguendo a mão">${fagulhas()}
-<div class="titulo"><h1>Farms de PoE 2</h1><p>Escolha um farm para ver como ele funciona, qual mestre usar, o que pegar no Atlas e o que comprar, com a busca do trade já pronta.</p></div>
-<nav class="bancada" aria-label="Escolha um farm">${FARMS.map(f=>`<a href="#${f.id}" style="--c:${f.glow}"><img src="img/${f.ic}.webp" alt=""><b>${f.nome}</b><span>${f.sub}</span></a>`).join('')}</nav></div>
-<section class="comeco"><h2>Quanto custa e o que você caça</h2><p>O valor é o da versão mais barata de cada farm. Dentro da página tem as versões mais caras, para quando você quiser subir de nível.</p>
-${FARMS.map(f=>{const[ic,t,c,q]=INICIO[f.id];return`<a class="linha" href="#${f.id}" style="--c:${f.tint}"><div class="drop">${ic.map(i=>`<img src="img/${i}.webp" alt="" loading="lazy">`).join('')}</div><div><h3>${f.nome}</h3><p>${t}</p></div><div class="custo"><strong>${c}</strong>${q}</div></a>`}).join('')}</section>`;
-
-// Fagulhas azuis subindo na capa:
-const parado=matchMedia('(prefers-reduced-motion:reduce)');
-// só transform e opacity, para o navegador animar sem redesenhar nada na rolagem
-const fagulhas=()=>'<div class="fagulhas" aria-hidden="true">'+Array.from({length:40},()=>{const n=(a,b)=>(a+Math.random()*(b-a)).toFixed(1),t=n(6,15);return`<i style="left:${n(0,98)}%;--t:${n(8,24)}px;--d:${t}s;--a:-${n(0,15)}s;--v:${n(-40,40)}px"></i>`}).join('')+'</div>';
+const capa=`<div class="mesa capa"><div class="tampo"></div>${[['ritual',-14,'left:max(2%,calc(50% - 61svh*.5 - 250px));top:12%'],['abyss',19,'right:max(2%,calc(50% - 61svh*.5 - 230px));top:16%'],['divine',0,'right:max(3%,calc(50% - 61svh*.5 - 160px));bottom:27%'],['temple',-9,'right:max(2%,calc(50% - 61svh*.5 - 310px));bottom:11%'],['mapa',24,'left:max(2%,calc(50% - 61svh*.5 - 190px));top:43%']].map(([i,g,p])=>`<img class="coisa" src="img/${i}.webp" alt="" style="--g:${g}deg;${p}">`).join('')}
+<h1 class="so-leitor">Farms de PoE 2</h1><a class="livro" href="#farms" aria-label="Abrir o livro e ver a lista de farms"><div class="sombra"></div><div class="bloco"></div><div class="miolo"></div><div class="tampa"><img src="img/capa-livro.webp" alt=""><i></i></div></a>
+<a class="bilhete" href="#farms" tabindex="-1" aria-hidden="true">Clique no livro para abrir</a><div class="vela"></div></div>`;
+const reg=f=>{const[t,c,q]=INICIO[f.id];return`<a class="reg" href="#${f.id}" style="--c:color-mix(in srgb,${f.cor} 62%,#140a04)"><img src="img/tinta-${f.id}.webp" alt="" width="124" height="124"><span><b>${f.nome}</b><span>${t}</span><em>${c} ${q}</em></span></a>`};
+const lista=()=>`<div class="mesa lista"><div class="tampo"></div><div class="spread"><div class="pag esq"><h1>Farms de PoE 2</h1><p>Escolha um farm e vire a página. O preço é o da versão mais barata de cada um.</p>${FARMS.slice(0,4).map(reg).join('')}</div><div class="pag dir">${FARMS.slice(4).map(reg).join('')}</div></div>${rodape}</div>`;
 
 const rodape=`<footer><p>As buscas são da liga softcore Conquerors of Wraeclast e só mostram compra instantânea. Os tablets raros já vêm filtrados com os 10 usos.</p><p>Os preços foram anotados entre 18 e 31/12/2026 e mudam todo dia. Use como referência e confira no trade antes de pagar.</p><p>Site de fã, sem ligação com a Grinding Gear Games. Os ícones, os retratos e a arte de abertura são do Path of Exile 2 e pertencem a ela.</p></footer>`;
 
-let atual;
-const show=()=>{
- atual=FARMS.findIndex(x=>'#'+x.id===location.hash);
- const f=FARMS[atual];
- app.className=f?'app':'app home';
- document.title=f?f.nome+' | Farms de PoE 2':'Farms de PoE 2';
- if(!f){main.innerHTML=inicio()+rodape;return}
- document.documentElement.style.setProperty('--farm',f.cor);
- document.documentElement.style.setProperty('--tint',f.tint);
- document.documentElement.style.setProperty('--glow',f.glow);
- for(const a of menu.children)a.hash==='#'+f.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- main.innerHTML=`<header><div><h1>${f.nome}</h1><p>${f.desc}</p></div><img src="img/${f.ic}.webp" alt=""></header>
+const recorte=el=>el.getBoundingClientRect(),largo=()=>innerWidth>640;
+const farm=f=>`<article class="farm" style="--farm:${f.cor};--tint:color-mix(in srgb,${f.cor} 74%,#140a04);--glow:${f.glow}"><header><div><h1>${f.nome}</h1></div><img src="img/tinta-${f.id}.webp" alt=""><p>${f.desc}</p></header>
 <div class="facts">${f.fatos.map(([a,b])=>`<div><strong class="big">${a}</strong><span>${b}</span></div>`).join('')}</div>
 <section><h2>O que comprar</h2>${REGEX[f.id]?'<p class="lead">Antes de comprar, veja se você já tem. Clique em “Copiar regex” e cole na busca do baú, com aspas e tudo. O jogo destaca os tablets que servem, até os que já estão com usos gastos. Só funciona com o jogo em inglês.</p>':''}${f.compra.map(g=>`<div class="tier"><h3>${g.t}</h3>${g.d?`<p>${g.d}</p>`:''}${g.i.map(i=>item(i,REGEX[f.id]?.[i[1]])).join('')}</div>`).join('')}</section>
 ${mestre(f.mestre)}
 ${arvore(f.id)}
 <section class="cols"><div><h2>Como funciona</h2><ol>${f.passos.map(p=>`<li><span>${p}</span></li>`).join('')}</ol></div><div><h2>Dicas</h2><ul class="tips">${f.dicas.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>
-${rodape}`;
+${rodape}</article>`;
+
+// Onde estamos no livro: -2 é a capa, -1 é a lista, de 0 em diante são os farms
+const onde=()=>{const h=location.hash.slice(1),i=FARMS.findIndex(f=>f.id===h);return i>=0?i:h==='farms'||h==='inicio'?-1:-2};
+let lugar;
+const show=()=>{
+ lugar=onde();const f=FARMS[lugar];
+ app.className=f?'app':'app solta';
+ document.title=f?f.nome+' | Farms de PoE 2':'Farms de PoE 2';
+ for(const a of menu.children)f&&a.hash==='#'+f.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ main.innerHTML=f?farm(f):lugar<-1?capa:lista();
 };
-const vai=()=>{show();main.focus({preventScroll:true});scrollTo(0,innerWidth>640?0:main.offsetTop)};
-const raiz=document.documentElement,tablet=i=>main.querySelectorAll('.bancada img')[i],marca=(el,n)=>{if(el)el.style.viewTransitionName=n};
-const mira=el=>{const b=el.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
- for(const[k,v]of Object.entries({x:x+'px',y:y+'px',r:r+'px',s:r/178}))raiz.style.setProperty('--'+k,v)};
-let clicado,voa,ultima;
-addEventListener('click',e=>{clicado=e.target.closest('.linha')?.querySelector('img')});
+const vai=()=>{show();main.focus({preventScroll:true});scrollTo(0,largo()||lugar<0?0:main.offsetTop)};
+
 addEventListener('click',async e=>{const b=e.target.closest('button[data-r]');if(!b)return;
  try{await navigator.clipboard.writeText(b.dataset.r)}catch{return prompt('Copie o regex:',b.dataset.r)}
  b.textContent='Copiado!';b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copiar regex';b.classList.remove('ok')},2000)});
+
+// Animações. Tudo em transform e opacity, para rodar na placa de vídeo sem redesenhar a página.
+const palco=document.getElementById('palco'),parado=matchMedia('(prefers-reduced-motion:reduce)');
+let vez=0,rodando=[];
+const anima=(el,q,o)=>{const a=el.animate(q,{fill:'both',easing:'linear',...o});rodando.push(a);return a};
+const limpa=()=>{vez++;for(const a of rodando)a.cancel();rodando=[];palco.replaceChildren()};
+const poe=(el,r,onde=palco)=>{Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});onde.append(el);return el};
+const some=(el,de,ate,t)=>anima(el,[{opacity:1},{opacity:1,offset:de},{opacity:0,offset:ate},{opacity:0}],{duration:t});
+
+// Câmera: do livro fechado na mesa até a página aberta (ou o contrário)
+const camera=(cena,alvo,volta,aberta)=>{
+ const l=cena.querySelector('.livro'),o={duration:1500,direction:volta?'reverse':'normal'},s=alvo.width/l.offsetWidth;
+ anima(l,[{transform:'translate(0,0) rotate(-2.5deg) scale(1)',easing:'cubic-bezier(.55,0,.2,1)'},{transform:`translate(${alvo.left-l.offsetLeft}px,${alvo.top-l.offsetTop}px) rotate(0deg) scale(${s})`,offset:.86},{transform:`translate(${alvo.left-l.offsetLeft}px,${alvo.top-l.offsetTop}px) rotate(0deg) scale(${s})`}],o);
+ anima(cena.querySelector('.tampa'),[{transform:`rotateY(${aberta?-17:0}deg)`,easing:'cubic-bezier(.45,0,.3,1)'},{transform:'rotateY(-180deg)',offset:.8},{transform:'rotateY(-180deg)'}],o);
+ anima(cena.querySelector('.tampo'),[{transform:'scale(1)'},{transform:'scale(1.3)'}],{...o,easing:'cubic-bezier(.55,0,.2,1)'});
+ cena.querySelectorAll('.coisa,.bilhete').forEach(c=>anima(c,[{opacity:1},{opacity:0,offset:.3},{opacity:0}],o));
+};
+
+// Cópia só do que está na tela, para a folha que vira
+const copia=(p,r)=>{const c=p.cloneNode(false);c.style.cssText+=`;width:${r.width}px;height:${r.height}px;min-height:0;filter:none;top:${Math.min(0,r.top)}px`;
+ for(const f of p.children){const b=recorte(f);if(b.top>innerHeight)break;if(b.bottom>0)c.append(f.cloneNode(true));else{const v=document.createElement('div');v.style.height=b.height+'px';c.append(v)}}
+ c.querySelectorAll('img').forEach(i=>{i.loading='eager'});return c};
+
+// Folha em tiras: cada tira dobra um pouco em relação à anterior, e o papel curva enquanto vira
+const vira=(pag,r,volta,onde=palco)=>{
+ const n=largo()?10:6,w=r.width/n,topo=Math.max(0,r.top),q={left:r.left,top:topo,width:r.width,height:Math.min(innerHeight,r.bottom)-topo},o={duration:1050,direction:volta?'reverse':'normal'};
+ const div=(c,...f)=>{const d=document.createElement('div');d.className=c;d.append(...f);return d},T=Array.from({length:17},(_,i)=>i/16),suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2,ate=t=>Math.min(1,t/.86);
+ const base=t=>-180*(.35*ate(t)+.65*suave(ate(t))),dobra=t=>-68/(n-1)*Math.sin(2*Math.PI*ate(t));
+ anima(poe(div('cai'),q,onde),[{opacity:.9},{opacity:.6,offset:.5},{opacity:0,offset:.85},{opacity:0}],o);
+ const f=poe(div('folha'),q,onde);let pai=f;
+ for(let k=0;k<n;k++){
+  const c=k<n-1?pag.cloneNode(true):pag,a=document.createElement('u'),b=document.createElement('u'),v=div('face v',b),t=div('tira',div('face',c,a),v);
+  v.style.backgroundPosition=`${(k+1-n)*w}px 0`;
+  c.style.left=-k*w+'px';t.style.width=w+'px';t.style.left=k?w+'px':0;pai.append(t);pai=t;
+  anima(t,T.map(x=>({transform:`rotateY(${k?dobra(x):base(x)}deg)`})),o);
+  const luz=T.map(x=>({opacity:.38*Math.abs(Math.sin((base(x)+k*dobra(x))*Math.PI/180))}));anima(a,luz,o);anima(b,luz,o)}
+ anima(f,[{opacity:1},{opacity:1,offset:.87},{opacity:0}],o);
+};
+
+// Da lista para o farm (ou de volta): a folha da direita vira e a câmera desliza com a lombada
+const abreFarm=(velha,rv,lado,volta)=>{
+ const cima=document.createElement('div'),o={duration:1050,direction:volta?'reverse':'normal'},tudo={left:0,top:0,width:innerWidth,height:innerHeight};let fundo=app,rf=rv,lista=velha,rl=rv,p,r,c;
+ if(volta){fundo=poe(document.createElement('div'),tudo);if(largo())poe(aside.cloneNode(true),lado,fundo);poe(velha,rv,fundo);vai();lista=main.firstElementChild.cloneNode(true);rl=recorte(main.firstElementChild);p=pagina(main.firstElementChild);r=recorte(p);c=copia(p,r);p=pagina(lista)}
+ else{p=pagina(lista);r=recorte(p);c=copia(p,r);vai();rf=recorte(main.firstElementChild)}
+ for(const f of p.children)f.style.visibility='hidden';
+ poe(cima,tudo);const dir=lista.cloneNode(true),x=r.left-rl.left,dx=r.left-rf.left,calma={...o,easing:'cubic-bezier(.5,0,.3,1)'};
+ poe(dir,rl,cima).style.clipPath=`inset(0 0 0 ${x}px)`;anima(dir,[{opacity:1},{opacity:0,offset:.24},{opacity:0}],o);
+ poe(lista,rl,cima).style.clipPath=`inset(0 calc(100% - ${x}px) 0 0)`;anima(lista,[{opacity:1},{opacity:1,offset:.8},{opacity:0,offset:.87},{opacity:0}],o);
+ vira(c,r,volta,cima);
+ anima(fundo,[{transform:`translateX(${dx}px)`},{transform:'none',offset:.87},{transform:'none'}],calma);
+ anima(cima,[{transform:'none'},{transform:`translateX(${-dx}px)`,offset:.87},{transform:`translateX(${-dx}px)`}],calma);
+};
+
+const pagina=v=>v.matches('.lista')?v.querySelector(largo()?'.dir':'.spread'):v;
 history.scrollRestoration='manual';
 addEventListener('hashchange',()=>{
- const de=atual,para=FARMS.findIndex(f=>'#'+f.id===location.hash);
- if(de===para||parado.matches||!document.startViewTransition)return vai();
- marca(voa,'');delete raiz.dataset.ir;
- const lado=de>=0&&para>=0,abre=de<0,anel=document.querySelector('.anel');
- if(lado)raiz.dataset.ir=para>de?'direita':'esquerda';
- else{voa=abre?clicado||tablet(para):main.querySelector('header>img');marca(voa,'icone');anel.src=`img/anel-${FARMS[abre?para:de].id}.webp`;if(abre)mira(voa)}
- const t=ultima=document.startViewTransition(()=>{
-  vai();if(lado)return;
-  voa=abre?main.querySelector('header>img'):tablet(de);marca(voa,'icone');if(!abre)mira(voa);
-  raiz.dataset.ir=abre?'abre':'fecha';
-  return Promise.race([anel.decode().catch(()=>{}),new Promise(r=>setTimeout(r,150))])});
- t.ready.catch(()=>{});
- t.finished.finally(()=>{if(t===ultima){marca(voa,'');delete raiz.dataset.ir}})});
+ limpa();const de=lugar,para=onde(),velha=main.firstElementChild;
+ if(de===para||parado.matches||Math.min(de,para)===-2&&Math.max(de,para)>-1)return vai();
+ const minha=vez,rv=recorte(velha),lado=recorte(aside);
+ if(para===-1&&de===-2){const aberta=velha.querySelector('.livro').matches(':hover');poe(velha,rv);vai();camera(velha,recorte(pagina(main.firstElementChild)),false,aberta);some(velha,.84,1,1500)}
+ else if(para===-2){const alvo=recorte(pagina(velha));poe(velha,rv);vai();camera(main.firstElementChild,alvo,true);some(velha,0,.16,1500)}
+ else if(de>-1&&para>-1){
+  if(para>de){const c=copia(velha,rv);vai();vira(c,rv,false)}
+  else{poe(velha,rv);vai();const p=main.firstElementChild,r=recorte(p);vira(copia(p,r),r,true)}}
+ else abreFarm(velha,rv,lado,para<0);
+ Promise.all(rodando.map(a=>a.finished)).then(()=>{if(vez===minha)limpa()},()=>{});
+});
 show();
-onload=()=>FARMS.forEach(f=>{new Image().src=`img/anel-${f.id}.webp`});
+// Deixa a lista pronta antes do clique, para a primeira abertura não engasgar
+onload=()=>{for(const f of['16px Alegreya','700 16px Alegreya','800 16px Alegreya','16px "Fredericka the Great"','500 16px Caveat','700 16px Caveat'])document.fonts.load(f);
+ window.prontas=['papel','mesa',...FARMS.map(f=>'tinta-'+f.id)].map(i=>{const m=new Image;m.src=`img/${i}.webp`;m.decode().catch(()=>{});return m})};
 }
 </script>
 </body>
