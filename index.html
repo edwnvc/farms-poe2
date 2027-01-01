@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Caveat:wght@500..700&family=Fredericka+the+Great&display=swap">
-<link rel="preload" as="image" href="img/cena-larga.webp" media="(min-aspect-ratio:4/5)">
+<link rel="preload" as="image" href="img/cena-larga.webp?v=2" media="(min-aspect-ratio:4/5)">
 <link rel="preload" as="image" href="img/cena-alta.webp" media="(max-aspect-ratio:4/5)">
 <style>
 :root{--lat:236px;--papel:#dcc89c url(img/papel.webp);--line:#5c40264d;--ink:#24170d;--dim:#4d3824;--farm:#6b1a22;--tint:#5a151c;--mao:Caveat,"Segoe Print",cursive;--rab:"Fredericka the Great",Georgia,serif;--luz:#f6e4bd}
@@ -30,11 +30,11 @@ a{color:var(--tint)}
 .cena{position:absolute;will-change:transform;max-width:none;transform-origin:0 0;z-index:-1}
 .livro{position:absolute;left:0;top:0;width:900px;height:1180px;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
 /* A mesa vista de cima e o volume do livro: entram no lugar da foto quando a câmera sobe, porque a foto é plana e estica */
-.piso{position:absolute;left:0;top:0;width:2400px;height:1600px;z-index:-2;transform-origin:0 0;will-change:transform;background:url(img/piso.webp) 0 0/100% 100%;visibility:hidden}
+.piso{position:absolute;left:0;top:0;width:2400px;height:1600px;z-index:-2;transform-origin:0 0;will-change:transform;background:url(img/piso.webp) 0 0/100% 100%}
+.voo{position:absolute;left:0;top:0;max-width:none;z-index:-1;transform-origin:0 0}
 .sombra,.corte{position:absolute;opacity:0}
 .sombra{inset:0;transform:translateZ(-121px);background:#0b0705;border-radius:13px;box-shadow:34px 14px 46px 6px #000000d9,0 0 30px 8px #000000b3}
 .corte{left:0;right:12px;top:calc(100% - 12px);height:121px;transform-origin:0 0;transform:rotateX(-90deg);background:linear-gradient(90deg,#120d0a 2%,#0000 5%),repeating-linear-gradient(#6b5a42 0 2px,#4d3e2a 2px 4px);border-bottom:14px solid #120d0a}
-#palco .piso{visibility:visible}
 .miolo,.tampa,.tampa>*{position:absolute;inset:0;width:100%;height:100%}
 .miolo,.tampa>*{opacity:.001;will-change:opacity;transition:opacity .18s;border-radius:13px}
 .miolo{background:#120d0a}
@@ -503,7 +503,7 @@ raros:['Mais de dez raros de uma vez no fim de cada Breach, dropando currency no
 xp:['Level, até o 100. Mapa T16, tablets de experiência e o Enlightening Shrine.','3 a 9 chaos','nos três tablets'],
 mapas:['Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','Cerca de 1 chaos','por mapa']
 };
-const capa=`<div class="mesa capa"><div class="piso"></div><picture><source media="(max-aspect-ratio:4/5)" srcset="img/cena-alta.webp"><img class="cena" src="img/cena-larga.webp" alt="Livro de couro preto fechado sobre uma mesa de madeira, à luz de velas"></picture>
+const capa=`<div class="mesa capa"><div class="piso"></div><picture><source media="(max-aspect-ratio:4/5)" srcset="img/cena-alta.webp"><img class="cena" src="img/cena-larga.webp?v=2" alt="Livro de couro preto fechado sobre uma mesa de madeira, à luz de velas"></picture>
 <h1 class="so-leitor">Farms de PoE 2</h1><a class="livro" href="#farms" aria-label="Abrir o livro e ver a lista de farms"><div class="sombra"></div><div class="corte"></div><div class="miolo"><u></u></div><div class="tampa"><img src="img/capa-livro.webp" alt=""><i><u></u></i></div></a>
 <p class="dica" aria-hidden="true">Clique no livro para abrir</p></div>`;
 const reg=f=>{const[t,c,q]=INICIO[f.id];return`<a class="reg" href="#${f.id}" style="--c:color-mix(in srgb,${f.cor} 62%,#140a04)"><img src="img/tinta-${f.id}.webp" alt="" width="124" height="124"><span><b>${f.nome}</b><span>${t}</span><em>${c} ${q}</em></span></a>`};
@@ -521,14 +521,14 @@ ${arvore(f.id)}
 ${rodape}</article>`;
 
 // Onde estamos no livro: -2 é a capa, -1 é a lista, de 0 em diante são os farms
-// A mesma câmera que fez a foto (posição, alvo, abertura e proporção). Capa de 9 x 11,8; o miolo fica em z 1,21
-const CAMERAS=[{pos:[1.5,-19,18.5],alvo:[2.9,8.2,2.6],fov:33,prop:2400/1350},{pos:[2.5,-27,30],alvo:[3.1,7.4,2.6],fov:38,prop:1000/2100}];
+// A mesma câmera que fez a foto (posição, alvo, abertura e proporção) e onde ela para, em cima do livro. Capa de 9 x 11,8; o miolo fica em z 1,21
+const CAMERAS=[{pos:[1.5,-19,18.5],alvo:[2.9,8.2,2.6],fov:33,prop:2400/1350,fim:[0,5.9,27]},{pos:[2.5,-27,30],alvo:[3.1,7.4,2.6],fov:38,prop:1000/2100,fim:[4.5,5.9,31]}];
 const soma=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k),ponto=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),vet=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norma=a=>a.map(v=>v/Math.hypot(...a));
 const olha=(pos,frente,cima,foco)=>{const f=norma(frente),r=norma(vet(f,cima));return{pos,f,r,u:vet(r,f),foco}};
 // sobe: em tela larga a foto passa da altura, então sobe para o livro não cortar embaixo
-const inicial=()=>{const c=CAMERAS[+matchMedia('(max-aspect-ratio:4/5)').matches],h=Math.max(innerHeight,innerWidth/c.prop);return{h,sobe:(h-innerHeight)*.3,w:h*c.prop,...olha(c.pos,soma(c.alvo,c.pos,-1),[0,0,1],h/2/Math.tan(c.fov*Math.PI/360))}};
+const inicial=()=>{const c=CAMERAS[+matchMedia('(max-aspect-ratio:4/5)').matches],h=Math.max(innerHeight,innerWidth/c.prop);const sobe=(h-innerHeight)*.3;return{h,sobe,w:h*c.prop,fim:c.fim,cx:innerWidth/2,cy:innerHeight/2-sobe,...olha(c.pos,soma(c.alvo,c.pos,-1),[0,0,1],h/2/Math.tan(c.fov*Math.PI/360))}};
 // Do mundo para a tela: linhas X, Y e W, cada uma [x, y, z, 1]
-const projeta=({pos,f,r,u,foco,sobe=0})=>{const L=v=>[...v,-ponto(v,pos)],W=L(f),R=L(r),U=L(u);return[W.map((w,i)=>innerWidth/2*w+foco*R[i]),W.map((w,i)=>(innerHeight/2-sobe)*w-foco*U[i]),W]};
+const projeta=({pos,f,r,u,foco,cx,cy})=>{const L=v=>[...v,-ponto(v,pos)],W=L(f),R=L(r),U=L(u);return[W.map((w,i)=>cx*w+foco*R[i]),W.map((w,i)=>cy*w-foco*U[i]),W]};
 const css=(X,Y,Z,W)=>{const k=1/W[3];return`matrix3d(${[0,1,2,3].flatMap(i=>[X[i],Y[i],Z[i],W[i]].map(v=>+(v*k).toPrecision(9))).join()})`};
 const noLivro=c=>{const[X,Y,W]=projeta(c).map(l=>[l[0]/100,-l[1]/100,l[2]/100,l[1]*11.8+l[2]*1.21+l[3]]);return css(X,Y,[0,0,0,1e4],W)};
 // Mesa de cima: 2400 x 1600 px cobrindo 54 x 36, com o canto em (-25, 19)
@@ -538,6 +538,9 @@ const inversa=([[a,b,c],[d,e,f],[g,h,i]])=>[[e*i-f*h,c*h-b*i,b*f-c*e],[f*g-d*i,a
 const vezes=(A,B)=>A.map(l=>[0,1,2].map(j=>l[0]*B[0][j]+l[1]*B[1][j]+l[2]*B[2][j]));
 // A foto acompanha a câmera como se estivesse colada no plano do livro
 const naFoto=(c,c0)=>{const x=(innerWidth-c0.w)/2,y=(innerHeight-c0.h)/2-c0.sobe,[X,Y,W]=vezes([[1,0,-x],[0,1,-y],[0,0,1]],vezes(vezes(plano(c),inversa(plano(c0))),[[1,0,x],[0,1,y],[0,0,1]]));const q=l=>[l[0],l[1],0,l[2]];return css(q(X),q(Y),[0,0,W[2],0],q(W))};
+// Voo: 20 quadros renderizados em 3D, um por posição da câmera. Entre um e outro, o plano do livro serve de guia. Só em tela deitada
+const VOO=20,noVoo=(c,q)=>{const[X,Y,W]=vezes(plano(c),inversa(plano(q)));const l=v=>[v[0],v[1],0,v[2]];return css(l(X),l(Y),[0,0,W[2],0],l(W))};
+const rumo=(a,k)=>{const m=(p,q)=>soma(p.map(v=>v*(1-k)),q,k);return[m(a.pos,a.fim),m(a.f,[0,0,-1]),m(a.u,[0,1,0])]};
 const encaixa=cena=>{const c=inicial();Object.assign(cena.querySelector('.cena').style,{width:c.w+'px',height:c.h+'px',left:(innerWidth-c.w)/2+'px',top:(innerHeight-c.h)/2-c.sobe+'px'});cena.querySelector('.livro').style.transform=noLivro(c)};
 addEventListener('resize',()=>{if(lugar===-2)encaixa(main.firstElementChild)});
 
@@ -561,21 +564,29 @@ addEventListener('click',async e=>{const b=e.target.closest('button[data-r]');if
 const palco=document.getElementById('palco'),parado=matchMedia('(prefers-reduced-motion:reduce)');
 let vez=0,rodando=[];
 const anima=(el,q,o)=>{const a=el.animate(q,{fill:'both',easing:'linear',...o});rodando.push(a);return a};
-const limpa=()=>{vez++;for(const a of rodando)a.cancel();rodando=[];palco.replaceChildren()};
+const limpa=()=>{vez++;for(const a of rodando)a.cancel();rodando=[];palco.replaceChildren();document.querySelectorAll('.voo').forEach(i=>i.remove())};
 const poe=(el,r,onde=palco)=>{Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});onde.append(el);return el};
 const some=(el,de,ate,t)=>anima(el,[{opacity:1},{opacity:1,offset:de},{opacity:0,offset:ate},{opacity:0}],{duration:t});
 
 // Câmera: do livro fechado na mesa até a página aberta (ou o contrário)
 const camera=(cena,alvo,volta,aberta)=>{
- encaixa(cena);const o={duration:1500,direction:volta?'reverse':'normal'},a=inicial(),e=alvo.width/9,b=olha([(innerWidth/2-alvo.left)/e,11.8-(innerHeight/2-alvo.top)/e,1.21+a.foco/e],[0,0,-1],[0,1,0],a.foco);
- const T=Array.from({length:41},(_,i)=>i/40),suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2,mistura=(p,q,k)=>soma(p.map(v=>v*(1-k)),q,k);
- const Q=T.map(t=>{const k=suave(Math.min(1,t/.86));return k===0?a:k===1?b:{...olha(mistura(a.pos,b.pos,k),mistura(a.f,b.f,k),mistura(a.u,b.u,k),a.foco),sobe:a.sobe*(1-k)}});
+ encaixa(cena);const o={duration:1500,direction:volta?'reverse':'normal'},a=inicial(),e=alvo.width/9,[x,y,z]=a.fim,b={cx:alvo.left+e*x,cy:alvo.top+e*(11.8-y),foco:e*(z-1.21)};
+ const T=Array.from({length:41},(_,i)=>i/40),suave=t=>t<.5?4*t**3:1-(2-2*t)**3/2,no=k=>{const m=i=>a[i]*(1-k)+b[i]*k;return{...olha(...rumo(a,k),m('foco')),cx:m('cx'),cy:m('cy')}},K=T.map(t=>suave(Math.min(1,t/.86)));
+ const Q=K.map(no);
  anima(cena.querySelector('.livro'),Q.map(c=>({transform:noLivro(c)})),o);
  anima(cena.querySelector('.cena'),Q.map(c=>({transform:naFoto(c,a)})),o);
  anima(cena.querySelector('.piso'),Q.map(c=>({transform:noPiso(c)})),o);
- anima(cena.querySelector('.cena'),[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.4},{opacity:0}],o);
- cena.querySelectorAll('.sombra,.corte').forEach(c=>anima(c,[{opacity:0},{opacity:0,offset:.18},{opacity:1,offset:.26},{opacity:1}],o));
- anima(cena.querySelector('.tampa'),[{transform:`translateZ(16px) rotateY(${aberta?-14:0}deg)`,easing:'cubic-bezier(.45,0,.3,1)'},{transform:'rotateY(-180deg)',offset:.8},{transform:'rotateY(-180deg)'}],o);
+ const voa=window.voo?.length===VOO&&innerWidth/innerHeight>=4/5;
+ if(voa){
+  // Cada quadro entra por cima do anterior; o de baixo só sai depois que o de cima cobriu tudo
+  const quando=k=>.86*(k<.5?Math.cbrt(k/4):1-Math.cbrt((1-k)*2)/2);
+  voo.forEach((im,j)=>{const k=j/(VOO-1),h=im.naturalHeight,q={...olha(...rumo(a,k),h/2/Math.tan((34+10*k)*Math.PI/360)),cx:im.naturalWidth/2,cy:h/2};
+   im.className='voo';cena.querySelector('.cena').parentNode.before(im);anima(im,Q.map(c=>({transform:noVoo(c,q)})),o);
+   const t=i=>quando(Math.min(1,i/(VOO-1))),f=[];if(j)f.push({opacity:0,offset:0},{opacity:0,offset:t(j-1)},{opacity:1,offset:t(j)});else f.push({opacity:1,offset:0});
+   if(j<VOO-2)f.push({opacity:1,offset:t(j+1)},{opacity:0,offset:Math.min(1,t(j+1)+.001)});f.push({opacity:j<VOO-2?0:1,offset:1});anima(im,f,o)})}
+ anima(cena.querySelector('.cena'),voa?[{opacity:1},{opacity:1,offset:.1},{opacity:0,offset:.2},{opacity:0}]:[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.4},{opacity:0}],o);
+ if(!voa)cena.querySelectorAll('.sombra,.corte').forEach(c=>anima(c,[{opacity:0},{opacity:0,offset:.18},{opacity:1,offset:.26},{opacity:1}],o));
+ anima(cena.querySelector('.tampa'),[{transform:`translateZ(16px) rotateY(${aberta?-14:0}deg)`,easing:'cubic-bezier(.45,0,.3,1)'},{transform:'translateZ(0) rotateY(-180deg)',offset:.8},{transform:'translateZ(0) rotateY(-180deg)'}],o);
  if(!aberta)cena.querySelectorAll('.miolo,.tampa>*').forEach(c=>anima(c,[{opacity:0},{opacity:1,offset:.1},{opacity:1}],o));
  cena.querySelectorAll('.livro u').forEach(c=>anima(c,[{opacity:.86},{opacity:0,offset:.75},{opacity:0}],o));
  anima(cena.querySelector('.dica'),[{opacity:1},{opacity:0,offset:.2},{opacity:0}],o);
@@ -633,7 +644,9 @@ addEventListener('hashchange',()=>{
 show();
 // Deixa a lista pronta antes do clique, para a primeira abertura não engasgar
 onload=()=>{for(const f of['16px Alegreya','700 16px Alegreya','800 16px Alegreya','16px "Fredericka the Great"','500 16px Caveat','700 16px Caveat'])document.fonts.load(f);
- window.prontas=['papel','mesa','capa-livro','piso',...FARMS.map(f=>'tinta-'+f.id)].map(i=>{const m=new Image;m.src=`img/${i}.webp`;m.decode().catch(()=>{});return m})};
+ window.prontas=['papel','mesa','capa-livro','piso',...FARMS.map(f=>'tinta-'+f.id)].map(i=>{const m=new Image;m.src=`img/${i}.webp`;m.decode().catch(()=>{});return m});
+ // Os quadros do voo vêm por último. Se não chegarem a tempo do clique, a abertura usa só a mesa vista de cima
+ if(innerWidth/innerHeight>=4/5&&!parado.matches)Promise.all(Array.from({length:VOO},(_,i)=>{const m=new Image;m.alt='';m.src=`img/voo/${String(i).padStart(2,0)}.webp`;return m.decode().then(()=>m)})).then(v=>{window.voo=v},()=>{})};
 }
 </script>
 </body>
