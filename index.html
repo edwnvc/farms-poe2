@@ -29,6 +29,12 @@ a{color:var(--tint)}
 .capa{height:100vh;height:100svh;background:#0d0705}
 .cena{position:absolute;will-change:transform;max-width:none;transform-origin:0 0;z-index:-1}
 .livro{position:absolute;left:0;top:0;width:900px;height:1180px;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+/* A mesa vista de cima e o volume do livro: entram no lugar da foto quando a câmera sobe, porque a foto é plana e estica */
+.piso{position:absolute;left:0;top:0;width:2400px;height:1600px;z-index:-2;transform-origin:0 0;will-change:transform;background:url(img/piso.webp) 0 0/100% 100%;visibility:hidden}
+.sombra,.corte{position:absolute;opacity:0}
+.sombra{inset:0;transform:translateZ(-121px);background:#0b0705;border-radius:13px;box-shadow:34px 14px 46px 6px #000000d9,0 0 30px 8px #000000b3}
+.corte{left:0;right:12px;top:calc(100% - 12px);height:121px;transform-origin:0 0;transform:rotateX(-90deg);background:linear-gradient(90deg,#120d0a 2%,#0000 5%),repeating-linear-gradient(#6b5a42 0 2px,#4d3e2a 2px 4px);border-bottom:14px solid #120d0a}
+#palco .piso{visibility:visible}
 .miolo,.tampa,.tampa>*{position:absolute;inset:0;width:100%;height:100%}
 .miolo,.tampa>*{opacity:.001;will-change:opacity;transition:opacity .18s;border-radius:13px}
 .miolo{background:#120d0a}
@@ -497,8 +503,8 @@ raros:['Mais de dez raros de uma vez no fim de cada Breach, dropando currency no
 xp:['Level, até o 100. Mapa T16, tablets de experiência e o Enlightening Shrine.','3 a 9 chaos','nos três tablets'],
 mapas:['Qual T15 usar em cada farm, do mais barato ao de 8 mods com bônus alto.','Cerca de 1 chaos','por mapa']
 };
-const capa=`<div class="mesa capa"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/cena-alta.webp"><img class="cena" src="img/cena-larga.webp" alt="Livro de couro preto fechado sobre uma mesa de madeira, à luz de velas"></picture>
-<h1 class="so-leitor">Farms de PoE 2</h1><a class="livro" href="#farms" aria-label="Abrir o livro e ver a lista de farms"><div class="miolo"><u></u></div><div class="tampa"><img src="img/capa-livro.webp" alt=""><i><u></u></i></div></a>
+const capa=`<div class="mesa capa"><div class="piso"></div><picture><source media="(max-aspect-ratio:4/5)" srcset="img/cena-alta.webp"><img class="cena" src="img/cena-larga.webp" alt="Livro de couro preto fechado sobre uma mesa de madeira, à luz de velas"></picture>
+<h1 class="so-leitor">Farms de PoE 2</h1><a class="livro" href="#farms" aria-label="Abrir o livro e ver a lista de farms"><div class="sombra"></div><div class="corte"></div><div class="miolo"><u></u></div><div class="tampa"><img src="img/capa-livro.webp" alt=""><i><u></u></i></div></a>
 <p class="dica" aria-hidden="true">Clique no livro para abrir</p></div>`;
 const reg=f=>{const[t,c,q]=INICIO[f.id];return`<a class="reg" href="#${f.id}" style="--c:color-mix(in srgb,${f.cor} 62%,#140a04)"><img src="img/tinta-${f.id}.webp" alt="" width="124" height="124"><span><b>${f.nome}</b><span>${t}</span><em>${c} ${q}</em></span></a>`};
 const lista=()=>`<div class="mesa lista"><div class="tampo"></div><div class="spread"><div class="pag esq"><h1>Farms de PoE 2</h1><p>Escolha um farm e vire a página. O preço é o da versão mais barata de cada um.</p>${FARMS.slice(0,4).map(reg).join('')}</div><div class="pag dir">${FARMS.slice(4).map(reg).join('')}</div></div>${rodape}</div>`;
@@ -525,6 +531,8 @@ const inicial=()=>{const c=CAMERAS[+matchMedia('(max-aspect-ratio:4/5)').matches
 const projeta=({pos,f,r,u,foco,sobe=0})=>{const L=v=>[...v,-ponto(v,pos)],W=L(f),R=L(r),U=L(u);return[W.map((w,i)=>innerWidth/2*w+foco*R[i]),W.map((w,i)=>(innerHeight/2-sobe)*w-foco*U[i]),W]};
 const css=(X,Y,Z,W)=>{const k=1/W[3];return`matrix3d(${[0,1,2,3].flatMap(i=>[X[i],Y[i],Z[i],W[i]].map(v=>+(v*k).toPrecision(9))).join()})`};
 const noLivro=c=>{const[X,Y,W]=projeta(c).map(l=>[l[0]/100,-l[1]/100,l[2]/100,l[1]*11.8+l[2]*1.21+l[3]]);return css(X,Y,[0,0,0,1e4],W)};
+// Mesa de cima: 2400 x 1600 px cobrindo 54 x 36, com o canto em (-25, 19)
+const noPiso=c=>{const[X,Y,W]=projeta(c).map(l=>[l[0]*.0225,-l[1]*.0225,l[2],l[3]-25*l[0]+19*l[1]]);return css(X,Y,[0,0,0,1],W)};
 const plano=c=>projeta(c).map(l=>[l[0],l[1],l[2]*1.21+l[3]]);
 const inversa=([[a,b,c],[d,e,f],[g,h,i]])=>[[e*i-f*h,c*h-b*i,b*f-c*e],[f*g-d*i,a*i-c*g,c*d-a*f],[d*h-e*g,b*g-a*h,a*e-b*d]];
 const vezes=(A,B)=>A.map(l=>[0,1,2].map(j=>l[0]*B[0][j]+l[1]*B[1][j]+l[2]*B[2][j]));
@@ -564,7 +572,10 @@ const camera=(cena,alvo,volta,aberta)=>{
  const Q=T.map(t=>{const k=suave(Math.min(1,t/.86));return k===0?a:k===1?b:{...olha(mistura(a.pos,b.pos,k),mistura(a.f,b.f,k),mistura(a.u,b.u,k),a.foco),sobe:a.sobe*(1-k)}});
  anima(cena.querySelector('.livro'),Q.map(c=>({transform:noLivro(c)})),o);
  anima(cena.querySelector('.cena'),Q.map(c=>({transform:naFoto(c,a)})),o);
- anima(cena.querySelector('.tampa'),[{transform:`translateZ(16px) rotateY(${aberta?-14:0}deg)`,easing:'cubic-bezier(.45,0,.3,1)'},{transform:'translateZ(16px) rotateY(-180deg)',offset:.8},{transform:'translateZ(16px) rotateY(-180deg)'}],o);
+ anima(cena.querySelector('.piso'),Q.map(c=>({transform:noPiso(c)})),o);
+ anima(cena.querySelector('.cena'),[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.4},{opacity:0}],o);
+ cena.querySelectorAll('.sombra,.corte').forEach(c=>anima(c,[{opacity:0},{opacity:0,offset:.18},{opacity:1,offset:.26},{opacity:1}],o));
+ anima(cena.querySelector('.tampa'),[{transform:`translateZ(16px) rotateY(${aberta?-14:0}deg)`,easing:'cubic-bezier(.45,0,.3,1)'},{transform:'rotateY(-180deg)',offset:.8},{transform:'rotateY(-180deg)'}],o);
  if(!aberta)cena.querySelectorAll('.miolo,.tampa>*').forEach(c=>anima(c,[{opacity:0},{opacity:1,offset:.1},{opacity:1}],o));
  cena.querySelectorAll('.livro u').forEach(c=>anima(c,[{opacity:.86},{opacity:0,offset:.75},{opacity:0}],o));
  anima(cena.querySelector('.dica'),[{opacity:1},{opacity:0,offset:.2},{opacity:0}],o);
@@ -622,7 +633,7 @@ addEventListener('hashchange',()=>{
 show();
 // Deixa a lista pronta antes do clique, para a primeira abertura não engasgar
 onload=()=>{for(const f of['16px Alegreya','700 16px Alegreya','800 16px Alegreya','16px "Fredericka the Great"','500 16px Caveat','700 16px Caveat'])document.fonts.load(f);
- window.prontas=['papel','mesa','capa-livro',...FARMS.map(f=>'tinta-'+f.id)].map(i=>{const m=new Image;m.src=`img/${i}.webp`;m.decode().catch(()=>{});return m})};
+ window.prontas=['papel','mesa','capa-livro','piso',...FARMS.map(f=>'tinta-'+f.id)].map(i=>{const m=new Image;m.src=`img/${i}.webp`;m.decode().catch(()=>{});return m})};
 }
 </script>
 </body>
